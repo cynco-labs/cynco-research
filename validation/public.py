@@ -2,6 +2,7 @@
 
 import csv
 import hashlib
+import html
 import json
 import re
 import subprocess
@@ -34,6 +35,34 @@ with (study / "results.csv").open(newline="") as f:
     rows = list(csv.DictReader(f))
 assert len(rows) == len(expected)
 assert {(r["task"], r["arm"]): int(r["cases"]) for r in rows} == expected
+if spec.get("analysis"):
+    analysis = (site / spec["analysis"]).read_bytes()
+    assert (study / "analysis.json").read_bytes() == analysis
+    scans = json.loads(analysis)["bank-scan"]
+    overview = (dist / "index.html").read_text()
+
+    choices = [
+        json.loads(html.unescape(v))
+        for v in re.findall(r'<option value="([^"]+)"', overview)
+    ]
+    assert len(choices) == len(scans)
+    assert {c["id"] for c in choices} == set(scans)
+    for choice in choices:
+        source = scans[choice["id"]]
+        assert choice["total"] == source["statements"]
+        assert choice["wrongReads"] == source["wrongReads"]
+        assert choice["failedReads"] == source["failedReads"]
+        assert (
+            choice["exact"]
+            == choice["total"] - choice["wrongReads"] - choice["failedReads"]
+        )
+for page in dist.rglob("*.html"):
+    content = page.read_text()
+    anchors = re.findall(r'\bid="([^"]+)"', content)
+    assert len(anchors) == len(set(anchors)), f"Duplicate anchors on {page.name}"
+    assert set(re.findall(r'href="#([^"]+)"', content)) <= set(
+        anchors
+    ), f"Missing section on {page.name}"
 for path in dist.rglob("*.json"):
     json.loads(path.read_bytes())
 for path in dist.rglob("*.html"):

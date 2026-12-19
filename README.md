@@ -1,8 +1,8 @@
 # Cynco Research
 
-How much does the model change the outcome when the accounting pipeline stays fixed?
+Cynco's production model averaged 94.1% row accuracy on scans. It matched 55 of 107 bank statements in full. [Explore the scans by model](https://evals.cynco.io/) or [compare all three tasks](https://evals.cynco.io/studies/001-pipeline-models/#scorecard).
 
-[Study CYE-001](research/CYE-001.md) compares bank statement extraction, bank-line coding and bill reading. Explore the [results](site/data/results.final.json), [error analysis](site/data/analysis.final.json) and [model configurations](site/studies/001-pipeline-models/arms.json).
+[Study CYE-001](research/CYE-001.md) compares 11 configurations on scanned statements, account coding and supplier bills. Explore the [results](site/data/results.final.json), [error analysis](site/data/analysis.final.json) and [model configurations](site/studies/001-pipeline-models/arms.json).
 
 ## Read the study locally
 

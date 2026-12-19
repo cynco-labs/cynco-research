@@ -15,7 +15,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadStudy } from "./model.mjs";
 import { article } from "./article.mjs";
-import { page, indexPage, openPage, statusBadge, callout, studyPreview } from "./layout.mjs";
+import { page, indexPage, openPage, statusBadge, callout } from "./layout.mjs";
+import { dateLabel, studySummary } from "./overview.mjs";
 import { faviconSvg } from "./brand.mjs";
 import { esc } from "./format.mjs";
 import { resultsCsv, datasetJsonLd, croissant, citationCff } from "./exports.mjs";
@@ -33,17 +34,17 @@ const write = (rel, content) => {
 };
 
 const TOC = [
-  ["abstract", "Abstract"],
-  ["headline", "Headline results"],
+  ["abstract", "Summary"],
+  ["headline", "Model comparison"],
   ["findings", "Findings"],
-  ["intro", "1 Why swap only the model"],
+  ["intro", "1 Research question"],
   ["pipelines", "2 Tasks and pipelines"],
   ["data", "3 Datasets"],
   ["method", "4 Method"],
   ["results", "5 Results"],
-  ["errors", "6 Which errors cost"],
+  ["errors", "6 Error analysis"],
   ["cost", "7 Cost and latency"],
-  ["validity", "8 Threats to validity"],
+  ["validity", "8 Limitations"],
   ["repro", "9 Reproducibility"],
   ["appendix", "Appendix"],
 ];
@@ -55,24 +56,21 @@ function studyPage(m, hashes) {
   const { study } = m;
   const prelim = m.preliminary;
   const toc = `<nav class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol>${TOC.map(([id, label]) => `<li><a href="#${id}">${esc(label)}</a></li>`).join("")}</ol></nav>`;
-  const preview = studyPreview(m.tasks);
-  const hero = `<header class="hero${preview ? " has-aside" : ""}">
-<div class="hero-main">
-<p class="chip"><span class="k">Study</span><span class="mono">${esc(study.id)}</span></p>
+  const hero = `<header class="cover study-cover"><div class="cover-copy">
+<div class="edition"><a class="eyebrow" href="/">${esc(study.id)}</a><span>v${study.version}</span><time datetime="${study.released}">${dateLabel(study.released)}</time>${statusBadge(study.status)}</div>
 <h1>${esc(study.title)}</h1>
-<p class="lede">${esc(study.subtitle)}</p>
-<p class="hero-meta">${statusBadge(study.status)}<span>Version <span class="mono">${esc(study.version)}</span></span><time datetime="${esc(study.released)}">${esc(study.released)}</time><span>${esc(study.authors)}</span></p>
-<div class="hero-actions"><a class="btn btn-ink" href="results.json" download>Download results <span class="meta">JSON</span></a><a class="btn btn-glass" href="results.csv" download>Results <span class="meta">CSV</span></a><a class="btn btn-glass" href="arms.json" download>Model cards</a><a class="btn btn-glass" href="/schema/results.v1.schema.json">Schema</a></div>
-${prelim ? callout("warning", `<p><strong>Preliminary results.</strong> ${esc(study.progressNote)} Do not cite these figures as final.</p>`, "Preliminary results") : ""}
-</div>${preview ? `<a class="hero-aside" href="#scorecard" aria-label="Headline results table">${preview}<span class="hero-aside-more">See every arm in Table 1</span></a>` : ""}
-</header>`;
+<p class="lede">We tested ${m.armsDoc.arms.length} model configurations on scanned statements, bank transactions and bills. Which changes reduced errors, and what did they cost?</p>
+<div class="hero-actions"><a class="btn btn-ink" href="#scorecard">Compare models ↓</a><a class="text-link" download href="results.csv">Download CSV</a><a class="text-link" href="/open/">All files</a></div>
+${prelim ? callout("warning", `<p>${esc(study.progressNote)}</p>`, "Preliminary results") : ""}
+</div>${studySummary(m)}</header>`;
+  const jump = `<details class="jump"><summary>Jump to a section</summary>${toc}</details>`;
   const { lead, body } = article(m);
   return page({
     title: `${study.title} | ${study.id} | Cynco Evals`,
-    description: study.subtitle,
+    description: "How model choice affects accuracy, cost and review work for bank statements, account coding and supplier bills.",
     path: `/studies/${study.slug}/`,
     head: `<script type="application/ld+json">${JSON.stringify(datasetJsonLd(m, hashes)).replace(/</g, "\\u003c")}</script>`,
-    body: `<article class="study"><div class="wrap paper lead">${hero}${lead}</div><div class="study-grid"><div class="paper">${body}</div>${toc}</div></article>`,
+    body: `<article class="study"><div class="wrap paper lead">${hero}${jump}${lead}</div><div class="study-grid"><div class="paper">${body}</div>${toc}</div></article>`,
   });
 }
 
@@ -118,6 +116,7 @@ for (const m of studies) {
   const hashes = { json: m.resultsSha256, csv: sha256(csv) };
   write(`${base}/index.html`, studyPage(m, hashes));
   write(`${base}/results.json`, m.resultsText);
+  if (m.study.analysis) write(`${base}/analysis.json`, readFileSync(join(ROOT,m.study.analysis),"utf8"));
   write(`${base}/results.csv`, csv);
   write(`${base}/croissant.json`, json(croissant(m, hashes)));
   write(`${base}/CITATION.cff`, citationCff(m));
@@ -140,7 +139,7 @@ write(
   "sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/open/", ...studies.map((m) => `/studies/${m.study.slug}/`)].map((path) => `  <url><loc>https://evals.cynco.io${path}</loc></url>`).join("\n")}\n</urlset>\n`,
 );
-write("404.html", page({ title: "Not found | Cynco Evals", description: "Page not found.", path: "/404", body: `<div class="wrap"><article class="doc"><p class="chip"><span class="k">Error</span> 404</p><h1 class="page-title">No such page</h1><p class="lede">The study or file you asked for is not here.</p><div class="hero-actions"><a class="btn btn-ink" href="/">See every study</a></div></article></div>` }));
+write("404.html", page({ title: "Not found | Cynco Evals", description: "Page not found.", path: "/404", body: `<div class="wrap"><article class="doc"><p class="eyebrow">Error 404</p><h1 class="page-title">Page not found</h1><p class="lede">Check the study index for the current link or browse the available downloads.</p><div class="hero-actions"><a class="btn btn-ink" href="/">See every study</a></div></article></div>` }));
 
 if (!process.env.PRIVACY_TERMS_FILE) process.stderr.write("warning: PRIVACY_TERMS_FILE is not set; only generic path checks ran\n");
 const extraTerms = privacyCheck();

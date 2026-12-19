@@ -64,7 +64,7 @@ export function pipelineDiagram() {
     });
   });
   const key = [
-    ["model", "Model call: the only thing the bench swaps"],
+    ["model", "Model call under test"],
     ["prod", "Production code, unchanged"],
     ["check", "Deterministic check"],
     ["out", "Where the result goes"],
@@ -80,11 +80,11 @@ const n = (x) => x.toLocaleString("en-US");
 export function methodDiagram(method) {
   const steps = [
     ["prod", "Freeze", ["case manifest written", "before any model runs"]],
-    ["prod", "Interleave", ["seeded shuffle across", "clusters: fair prefixes"]],
+    ["prod", "Interleave", ["seeded shuffle across", "accounts or vendors"]],
     ["model", "Swap the model", ["request rewritten at", "the gateway only"]],
     ["prod", "Cache", ["every answer, by arm,", "repeat and exact request"]],
-    ["check", "Void faults", ["network and provider", "faults are never scored"]],
-    ["check", "Score", ["against references", "no arm produced"]],
+    ["check", "Retry outages", ["network and provider", "faults are never scored"]],
+    ["check", "Score", ["compare with each", "task's reference"]],
     ["out", "Cluster intervals", ["t with G − 1 df, paired,", "Holm-adjusted"]],
   ];
   const bw = 128, bh = 70, gap = 14, W = steps.length * bw + (steps.length - 1) * gap, H = bh + 30;
@@ -95,7 +95,7 @@ export function methodDiagram(method) {
       return `${arrow}<text class="step-n" x="${bx}" y="12">${String(i + 1).padStart(2, "0")}</text><g class="node ${kind}"><rect x="${bx}" y="24" width="${bw}" height="${bh}" rx="${kind === "out" ? 16 : 3}"/><text class="node-label" x="${bx + 10}" y="46">${esc(label)}</text>${sub.map((line, k) => `<text class="node-sub" x="${bx + 10}" y="${62 + k * 13}">${esc(line)}</text>`).join("")}</g>`;
     })
     .join("");
-  return `<svg class="chart diagram" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="meth-t meth-d"><title id="meth-t">The evaluation harness in seven steps</title><desc id="meth-d">The case manifest is frozen, interleaved across clusters with a seeded shuffle, the model request is swapped at the gateway, every answer is cached, runs that hit a network or provider fault are voided, answers are scored against references no arm produced, and intervals are cluster-robust t intervals, paired with production and Holm-adjusted.</desc><defs><marker id="m-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="arrowhead"/></marker></defs>${body}</svg>`;
+  return `<svg class="chart diagram" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="meth-t meth-d"><title id="meth-t">How we run the comparison</title><desc id="meth-d">The case manifest is frozen, interleaved across clusters with a seeded shuffle, the model request is swapped at the gateway, every answer is cached, runs that hit a network or provider fault are voided, answers are scored against references no arm produced, and intervals are cluster-robust t intervals, paired with production and Holm-adjusted.</desc><defs><marker id="m-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="arrowhead"/></marker></defs>${body}</svg>`;
 }
 
 /** Where each bill label comes from. Counts are the labelling run's, from study.json. */

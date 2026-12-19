@@ -1,5 +1,5 @@
-import { esc, pp, armShort } from "./format.mjs";
-import { sparkForest } from "./charts.mjs";
+import { esc, pct } from "./format.mjs";
+import { dateLabel, statementFigure, taskIndex } from "./overview.mjs";
 import { csvColumns } from "./exports.mjs";
 import { wordmark } from "./brand.mjs";
 
@@ -43,10 +43,10 @@ ${head}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
 <div class="site-head-in">
-  <a class="brand" href="/" aria-label="Cynco Evals home">${wordmark("wordmark")}<span class="badge badge-beta brand-tag">Evals</span></a>
-  <nav class="site-nav" aria-label="Site">${nav("/", "Studies")}<a href="https://cynco.io">cynco.io ${ICON.out}</a></nav>
+  <a class="brand" href="/" aria-label="Cynco Evals home">${wordmark("wordmark")}<span class="brand-tag">Evals</span></a>
+  <nav class="site-nav" aria-label="Site">${nav("/", "Overview")}${nav("/studies/001-pipeline-models/", "Study")}${nav("/open/", "Open data")}</nav>
   <div class="head-actions">
-    <a class="btn btn-glass btn-sm" href="/open/"${path === "/open/" ? ' aria-current="page"' : ""}>Open data</a>
+    <a class="repo-link" href="https://github.com/cynco-labs/cynco-research">GitHub ${ICON.out}</a>
     <button class="btn btn-glass icon-btn theme-toggle" type="button" aria-label="Switch colour theme">${ICON.sun}${ICON.moon}</button>
   </div>
 </div>
@@ -58,10 +58,9 @@ ${body}
 <div class="site-foot-in">
   <div>
     <p class="brand-line">${wordmark()}<span>Evals</span></p>
-    <p>Cynco Evals publishes how Cynco chooses the models inside its accounting pipelines: methods, metrics and machine-readable results, so anyone can check them.</p>
-    <p>Figures are computed from the published results files when the site is built. No client document, name or transaction appears on this site.</p>
+    <p>Research by Cynco on how AI models handle accounting records. We publish aggregate results and keep client documents private.</p>
   </div>
-  <nav aria-label="Footer"><a href="/">Studies</a><a href="/open/">Open data</a><a href="/schema/results.v1.schema.json">Schema</a><a href="https://cynco.io">cynco.io</a></nav>
+  <nav aria-label="Footer"><a href="/">Overview</a><a href="/open/">Open data</a><a href="https://github.com/cynco-labs/cynco-research">Source code</a><a href="https://cynco.io">Cynco</a></nav>
 </div>
 </footer>
 <script src="/assets/app.js" defer></script>
@@ -74,54 +73,32 @@ export function statusBadge(status) {
   return status === "final" ? `<span class="badge badge-dot success">Final</span>` : `<span class="badge badge-dot warning">Preliminary</span>`;
 }
 
-/** The first scored task's paired differences as a thumbnail, with the largest one stated. Empty until a task is scored. */
-export function studyPreview(tasks) {
-  const scored = tasks.find((t) => t.status === "scored");
-  const best = scored?.arms.filter((a) => typeof a.delta?.point === "number").sort((a, b) => b.delta.point - a.delta.point)[0];
-  if (!best) return "";
-  return `<span class="preview"><span class="preview-k">${esc(scored.meta.title)}: paired difference from production, 95% CI</span>${sparkForest(scored)}<span class="preview-v">Largest: ${esc(armShort(best))}, ${esc(pp(best.delta.point))} <span class="dim">[${esc(pp(best.delta.lo).replace(" pp", ""))}, ${esc(pp(best.delta.hi).replace(" pp", ""))}]</span></span></span>`;
-}
-
 export function indexPage(studies) {
-  const rows = studies
-    .map(({ study, tasks, armsDoc }) => {
-      const models = new Set(Object.values(armsDoc.models).map((md) => md.name)).size;
-      return `<li><a href="/studies/${esc(study.slug)}/" class="study-card">
-<span>
-<span class="top"><span class="mono">${esc(study.id)}</span>${statusBadge(study.status)}<span>v${esc(study.version)}</span><time datetime="${esc(study.released)}">${esc(study.released)}</time></span>
-<span class="t">${esc(study.title)}</span>
-<span class="s">${esc(study.subtitle)}</span>
-</span>
-<span class="side">${studyPreview(tasks)}<span class="facts"><span><b>${tasks.length}</b>tasks</span><span><b>${models}</b>models</span><span><b>${armsDoc.arms.length}</b>arms</span></span></span>
-</a></li>`;
-    })
-    .join("");
+  const latest = studies[0];
+  const { study } = latest;
+  const task = latest.tasks.find(t => t.id === "bank-scan" && t.measurable);
+  const base = task?.baseline;
+  const text = base ? `Cynco's production model averaged ${pct(base.metric.point)} row accuracy. It matched every row and both balances on ${Math.round(base.exact.point * base.cases)} of ${base.cases} statements.` : study.subtitle;
+  const heading = base ? "How well does AI read a bank statement?" : study.title;
   return page({
-    title: "Cynco Evals",
-    description: "Model evaluations on Cynco's production accounting pipelines, with methods, metrics and machine-readable results.",
+    title: "Cynco Evals | AI in accounting",
+    description: text,
     path: "/",
-    body: `<div class="wrap">
-<section class="index-hero">
-<p class="chip"><span class="k">Cynco</span> Evals</p>
-<h1 class="page-title">How we choose the models that read the books.</h1>
-<p class="lede">Cynco runs language models inside its accounting pipelines: reading bank statements, coding bank lines, drafting bills. Before a model goes into production, we test it in the pipeline it would run in, on the kind of records it would see, and publish what we find.</p>
-<div class="hero-actions"><a class="btn btn-ink" href="/studies/${esc(studies[0]?.study.slug ?? "")}/">Read the latest study</a><a class="btn btn-glass" href="/open/">Open data</a></div>
+    body: `<div class="wrap home">
+<section class="cover">
+<div class="cover-copy">
+<div class="edition"><span class="eyebrow">Cynco research</span><time datetime="${study.released}">${dateLabel(study.released)}</time></div>
+<h1>${esc(heading)}</h1>
+<p class="lede">${esc(text)}</p>
+<div class="hero-actions"><a class="btn btn-ink" href="/studies/${study.slug}/">Read the study <span aria-hidden="true">→</span></a><a class="text-link" href="/open/">Get the data</a></div>
+</div>
+${statementFigure(latest)}
 </section>
-<section class="index-block" aria-labelledby="studies-h">
-<div class="section-head"><h2 id="studies-h">Studies</h2></div>
-<ol class="studies">${rows}</ol>
-</section>
-<section class="index-block" aria-labelledby="commit-h">
-<div class="section-head"><h2 id="commit-h">What every study commits to</h2></div>
-<ol class="commitments">
-<li><span class="c-k">Production, not a proxy</span>The model runs inside the real pipeline, with its prompts, parsers and checks. Only the model changes.</li>
-<li><span class="c-k">Cases fixed in advance</span>Each case set is frozen before any model runs, so no case is chosen after a result is seen.</li>
-<li><span class="c-k">Honest intervals</span>Intervals resample the units cases depend on, such as accounts or vendors, and comparisons are paired on the same cases.</li>
-<li><span class="c-k">Errors weighed by cost</span>We report how often a wrong answer would pass the pipeline's own checks, not only how often answers are right.</li>
-<li><span class="c-k">Open results</span>Aggregate results ship as JSON with a published schema. Client documents never leave the firm.</li>
-<li><span class="c-k">Status on the label</span>A study in progress is marked preliminary on every page and every figure until its final release.</li>
-</ol>
-</section>
+${studies.map(taskIndex).join("")}
+<section class="method-note"><h2>How we test models</h2><div>
+<p>We choose the documents before testing begins. Each model receives the same accounting instructions. Cynco then applies its usual checks and repair rules.</p>
+<p>We compare results on the cases both models processed. We also measure how often an error passes the checks, how long each task takes and what it costs.</p>
+<a href="/studies/${study.slug}/#method">Read the method →</a></div></section>
 </div>`,
   });
 }
@@ -135,44 +112,38 @@ export function openPage(studies, schema) {
       })
       .join("");
   const defTable = (name) => `<h3 id="def-${name}"><code>${name}</code></h3>${schema.$defs[name].description ? `<p>${esc(schema.$defs[name].description)}</p>` : ""}<div class="table-wrap"><table class="data schema"><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Meaning</th></tr></thead><tbody>${fieldRows(schema.$defs[name])}</tbody></table></div>`;
-  const studyFiles = studies
-    .map(({ study, resultsSha256 }) => `<tr><th scope="row"><a href="/studies/${esc(study.slug)}/"><code>${esc(study.id)}</code></a></th><td>${statusBadge(study.status)} <span class="dim">v${esc(study.version)}</span></td><td><a href="/studies/${esc(study.slug)}/results.json" download>results.json</a> · <a href="/studies/${esc(study.slug)}/results.csv" download>results.csv</a> · <a href="/studies/${esc(study.slug)}/croissant.json" download>croissant.json</a> · <a href="/studies/${esc(study.slug)}/CITATION.cff" download>CITATION.cff</a> · <a href="/studies/${esc(study.slug)}/study.json" download>study.json</a> · <a href="/studies/${esc(study.slug)}/arms.json" download>arms.json</a></td><td><code class="hash">${resultsSha256.slice(0, 16)}…</code></td></tr>`)
-    .join("");
+  const studyFiles = studies.map(({study, resultsSha256}) => {
+    const path = `/studies/${study.slug}/`;
+    const files = [["results.csv","Results spreadsheet"],["results.json","Results with intervals"],["analysis.json","Error analysis"],["study.json","Study details"],["arms.json","Model settings"],["croissant.json","CSV metadata"],["CITATION.cff","Citation"]];
+    return `<section class="file-release"><div class="section-line"><a href="${path}">${study.id} / ${esc(study.title)}</a><span>v${study.version} · ${dateLabel(study.released)}</span></div>
+<div class="file-list">${files.filter(([name])=>name!=="analysis.json"||study.analysis).map(([name,title])=>`<a href="${path}${name}" download><span>${title}</span><code>${name}</code><span aria-hidden="true">↓</span></a>`).join("")}</div>
+<p class="digest">SHA-256 for results.json <code>${resultsSha256}</code></p></section>`;
+  }).join("");
   return page({
-    title: "Open data and formats | Cynco Evals",
-    description: "Machine-readable results, their JSON Schema, model cards and the versioning rules for Cynco Evals studies.",
-    path: "/open/",
+    title:"Open data | Cynco Evals",
+    description:"Download the results, model settings and error analysis for each Cynco study.",
+    path:"/open/",
     body: `<div class="wrap"><article class="doc">
-<p class="chip"><span class="k">Evals</span> Open data</p>
-<h1 class="page-title">Results you can check</h1>
-<p class="lede">Every figure on this site is drawn from a JSON file you can download. This page documents the files, their schema and how studies are versioned.</p>
-<h2>Files</h2>
-<div class="table-wrap"><table class="data files"><thead><tr><th scope="col">Study</th><th scope="col">Release</th><th scope="col">Files</th><th scope="col">Results SHA-256</th></tr></thead><tbody>${studyFiles}</tbody></table></div>
-<p>The registry of studies is at <a href="/studies.json">/studies.json</a>. The schema below is at <a href="/schema/results.v1.schema.json">/schema/results.v1.schema.json</a> (JSON Schema 2020-12). The site's build validates every results file against it and refuses one that does not match.</p>
-${studies.some((m) => m.caveats.length) ? `<h2>Caveats on published files</h2>${callout("warning", `<ul class="tight" style="margin:0">${studies.flatMap((m) => m.caveats.map((c) => `<li><a href="/studies/${esc(m.study.slug)}/">${esc(m.study.id)}</a> ${esc(c)}</li>`)).join("")}</ul>`, "Caveats")}<p class="dim small">The same caveats are listed under <code>caveats</code> in each study's <code>study.json</code>.</p>` : ""}
-<h2>Results schema, v1</h2>
+<p class="eyebrow">Cynco research</p>
+<h1 class="page-title">Open data</h1>
+<p class="lede">Start with the CSV to compare models in a spreadsheet. The JSON files include confidence intervals, scoring rules and error counts. We publish no client records.</p>
+${studyFiles}
+<nav class="doc-links" aria-label="File reference"><a href="/studies.json">Study index</a><a href="/schema/results.v1.schema.json">Results schema</a><a href="/schema/analysis.v1.schema.json">Analysis schema</a><a href="#csv">CSV columns</a><a href="#versions">Release policy</a></nav>
+${studies.some((m) => m.caveats.length) ? `<h2>Before you compare scores</h2>${callout("warning", `<ul class="tight" style="margin:0">${studies.flatMap((m) => m.caveats.map((c) => `<li><a href="/studies/${esc(m.study.slug)}/">${esc(m.study.id)}</a> ${esc(c)}</li>`)).join("")}</ul>`, "Caveats")}<p class="dim small">The same caveats are listed under <code>caveats</code> in each study's <code>study.json</code>.</p>` : ""}
+<h2>Reading the results JSON</h2>
 <p>${esc(schema.description)}</p>
-<p>The file is an object keyed by task ID. Each task holds a <code>summary</code> array, one <a href="#def-arm"><code>arm</code></a> per arm, and a <code>variance</code> object keyed by arm.</p>
+<p>Look up a task by its ID. Each entry in <code>summary</code> describes one model configuration, called an <a href="#def-arm">arm</a>. Use that ID in <code>variance</code> to check how much scores changed across runs.</p>
 ${defTable("arm")}${defTable("interval")}${defTable("variance")}
-<h2>Results as CSV</h2>
-<p><code>results.csv</code> is the view the study page reads: one row per task and arm, in RFC 4180 CSV with a header row. Score columns are empty for a task that is on hold or awaiting labels, exactly as the page leaves them out; the raw values stay in <code>results.json</code> with the caveats above.</p>
+<h2 id="csv">CSV columns</h2>
+<p>Each row describes one configuration on one task. A blank score means the task is on hold or lacks labels. Check the study notes before using raw values in <code>results.json</code>.</p>
 <div class="table-wrap"><table class="data schema"><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Meaning</th></tr></thead><tbody>${csvColumns.map(([k, desc, type]) => `<tr><th scope="row"><code>${esc(k)}</code></th><td><code>${esc(type.replace("sc:", "").toLowerCase())}</code></td><td>${esc(desc)}</td></tr>`).join("")}</tbody></table></div>
-<h2>Metadata standards</h2>
-<ul class="tight">
-<li><strong>schema.org Dataset.</strong> Each study page embeds a <code>Dataset</code> description as JSON-LD, with its version, licence, files and checksums.</li>
-<li><strong>Croissant.</strong> <code>croissant.json</code> describes <code>results.csv</code> as one record set with a typed field per column, in the MLCommons Croissant vocabulary. It describes the published aggregates only. The documents behind them are private client records and are not part of any dataset here.</li>
-<li><strong>Citation File Format.</strong> <code>CITATION.cff</code> carries the citation; the study page also gives BibTeX.</li>
-<li><strong>Licence.</strong> ${studies.map(({ study }) => `<code>${esc(study.id)}</code>: <a href="${esc(study.license.url)}" rel="license">${esc(study.license.name)}</a>.`).join(" ")} The licence covers the aggregates, metadata, schema and figures.</li>
-</ul>
-<h2>Study metadata</h2>
-<p><code>study.json</code> carries the study ID, title, version, release date, status and changelog, the plain-language definition of each task's measures, and the dataset counts. <code>arms.json</code> is the model card for every arm: provider, model identifier, reasoning effort, how PDFs reach the model, output limits, the reasoning headroom added on top of production's cap, and the list prices used for cost. Where one model is served by two providers, each provider is its own entry and <code>sameWeightsAs</code> links them.</p>
-<h2>Versions and status</h2>
-<ul class="tight">
-<li>A study ID, such as <code>CYE-001</code>, names one question asked of one frozen set of cases. It never changes meaning.</li>
-<li>Versions follow <code>major.minor.patch</code>. A major version changes the method or the cases, a minor version adds data to the same method, and a patch corrects an error. Every version is listed in the study's changelog.</li>
-<li>Status is <code>preliminary</code> while a run is in progress and <code>final</code> once every arm has scored every case. Preliminary results are marked as such on the page, on every figure and in the downloaded metadata.</li>
-<li>The schema is versioned separately. A field may be added in a minor revision of the schema; removing or redefining one makes a new major version with a new URL.</li>
-</ul>
+<h2>Metadata and reuse</h2>
+<p>Use <code>study.json</code> for case counts, scoring definitions and release notes. In <code>arms.json</code> you can check providers, reasoning settings, document formats, token limits and list prices. The <code>sameWeightsAs</code> field links providers that host the same model.</p>
+<p>Each study embeds schema.org Dataset metadata in JSON-LD. The Croissant file describes each CSV column. For citations, download <code>CITATION.cff</code> or copy the BibTeX entry in the study.</p>
+<p>${studies.map(({study})=>`<a href="${esc(study.license.url)}" rel="license">${esc(study.license.name)}</a> covers the aggregate results, metadata, schema and figures for ${esc(study.id)}.`).join(" ")}</p>
+<h2 id="versions">Release policy</h2>
+<p>A study ID identifies a question and a set of cases. Preliminary releases may change as runs finish. Final releases report the completed analysis and document gaps in coverage.</p>
+<p>We change the major version when we change the method or cases, the minor version when we add data and the patch version when we correct an error. The schema has its own version. Removing or redefining a field requires a new major version and URL.</p>
 </article></div>`,
   });
 }

@@ -72,7 +72,7 @@ for (const ex of document.querySelectorAll(".explainer")) {
   pick(ex.dataset.default);
 }
 
-const links = [...document.querySelectorAll(".toc a")];
+const links = [...document.querySelectorAll(".study-grid .toc a")];
 if (links.length && "IntersectionObserver" in window) {
   const byId = new Map(links.map((a) => [a.hash.slice(1), a]));
   const io = new IntersectionObserver((entries) => {
@@ -83,4 +83,37 @@ if (links.length && "IntersectionObserver" in window) {
     }
   }, { rootMargin: "-20% 0px -70% 0px" });
   for (const id of byId.keys()) { const s = document.getElementById(id); if (s) io.observe(s); }
+}
+
+for (const figure of document.querySelectorAll(".statement-figure")) {
+  const selector = figure.querySelector("select");
+  const marks = [...figure.querySelectorAll(".paper-grid i")];
+  selector.hidden = false;
+  const render = () => {
+    const data = JSON.parse(selector.value);
+    for (const node of figure.querySelectorAll("[data-value]")) node.textContent = data[node.dataset.value];
+    marks.forEach((mark,i) => {
+      mark.className = i < data.exact ? "match" : i < data.exact + data.wrongReads ? "error" : i < data.total ? "miss" : "absent";
+    });
+    figure.querySelector(".sample-warning").hidden = data.total === marks.length;
+  };
+  selector.addEventListener("change", render);
+  render();
+}
+for (const jump of document.querySelectorAll(".jump")) {
+  jump.addEventListener("click", event => {
+    if (event.target.closest("a")) jump.open = false;
+  });
+}
+
+for (const control of document.querySelectorAll(".task-switch")) {
+  const buttons = control.querySelectorAll("button");
+  const panels = control.parentNode.querySelectorAll(".task-panel");
+  function choose(task) {
+    for (const button of buttons) button.setAttribute("aria-pressed", String(task === button.dataset.task));
+    for (const panel of panels) panel.hidden = task !== "all" && panel.id !== "scores-" + task;
+  }
+  for (const button of buttons) button.addEventListener("click", () => choose(button.dataset.task));
+  choose(buttons[0].dataset.task);
+  control.hidden = false;
 }

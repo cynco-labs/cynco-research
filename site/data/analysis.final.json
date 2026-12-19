@@ -1,0 +1,2844 @@
+{
+  "bank-scan": {
+    "luna@prod": {
+      "statements": 107,
+      "accounts": 16,
+      "failedReads": 4,
+      "withMoneyError": {
+        "point": 0.46601941747572817,
+        "lo": 0.3172477655298439,
+        "hi": 0.6147910694216124,
+        "n": 103,
+        "clusters": 16
+      },
+      "withMoneyErrorUpper": null,
+      "misstatedShareOfTurnover": 0.010161784790605028,
+      "medianMisstatedWhenWrong": 413.735,
+      "wrongReads": 48,
+      "silentWrongReads": 7,
+      "silentFlagged": 1,
+      "rowErrors": {
+        "sign": 42,
+        "amount": 13,
+        "date": 29,
+        "balance": 134,
+        "dropped": 27,
+        "extra": 31
+      },
+      "byLayout": {
+        "one signed amount column": {
+          "n": 73,
+          "exact": 38
+        },
+        "separate debit and credit columns": {
+          "n": 9,
+          "exact": 6
+        },
+        "two date columns": {
+          "n": 25,
+          "exact": 11
+        }
+      },
+      "byPages": {
+        "2–3 pages": {
+          "n": 13,
+          "exact": 11
+        },
+        "4+ pages": {
+          "n": 88,
+          "exact": 40
+        },
+        "1 page": {
+          "n": 6,
+          "exact": 4
+        }
+      }
+    },
+    "sonnet@low": {
+      "statements": 107,
+      "accounts": 16,
+      "failedReads": 0,
+      "withMoneyError": {
+        "point": 0,
+        "lo": 0,
+        "hi": 0,
+        "n": 107,
+        "clusters": 16
+      },
+      "withMoneyErrorUpper": 0.17074972298248092,
+      "misstatedShareOfTurnover": 0,
+      "medianMisstatedWhenWrong": null,
+      "wrongReads": 0,
+      "silentWrongReads": 0,
+      "silentFlagged": 0,
+      "rowErrors": {
+        "sign": 0,
+        "amount": 0,
+        "date": 0,
+        "balance": 0,
+        "dropped": 0,
+        "extra": 0
+      },
+      "byLayout": {
+        "one signed amount column": {
+          "n": 73,
+          "exact": 73
+        },
+        "separate debit and credit columns": {
+          "n": 9,
+          "exact": 9
+        },
+        "two date columns": {
+          "n": 25,
+          "exact": 25
+        }
+      },
+      "byPages": {
+        "2–3 pages": {
+          "n": 13,
+          "exact": 13
+        },
+        "4+ pages": {
+          "n": 88,
+          "exact": 88
+        },
+        "1 page": {
+          "n": 6,
+          "exact": 6
+        }
+      }
+    },
+    "sonnet@medium": {
+      "statements": 107,
+      "accounts": 16,
+      "failedReads": 0,
+      "withMoneyError": {
+        "point": 0,
+        "lo": 0,
+        "hi": 0,
+        "n": 107,
+        "clusters": 16
+      },
+      "withMoneyErrorUpper": 0.17074972298248092,
+      "misstatedShareOfTurnover": 0,
+      "medianMisstatedWhenWrong": null,
+      "wrongReads": 0,
+      "silentWrongReads": 0,
+      "silentFlagged": 0,
+      "rowErrors": {
+        "sign": 0,
+        "amount": 0,
+        "date": 0,
+        "balance": 0,
+        "dropped": 0,
+        "extra": 0
+      },
+      "byLayout": {
+        "one signed amount column": {
+          "n": 73,
+          "exact": 73
+        },
+        "separate debit and credit columns": {
+          "n": 9,
+          "exact": 9
+        },
+        "two date columns": {
+          "n": 25,
+          "exact": 25
+        }
+      },
+      "byPages": {
+        "2–3 pages": {
+          "n": 13,
+          "exact": 13
+        },
+        "4+ pages": {
+          "n": 88,
+          "exact": 88
+        },
+        "1 page": {
+          "n": 6,
+          "exact": 6
+        }
+      }
+    },
+    "sonnet@high": {
+      "statements": 107,
+      "accounts": 16,
+      "failedReads": 0,
+      "withMoneyError": {
+        "point": 0,
+        "lo": 0,
+        "hi": 0,
+        "n": 107,
+        "clusters": 16
+      },
+      "withMoneyErrorUpper": 0.17074972298248092,
+      "misstatedShareOfTurnover": 0,
+      "medianMisstatedWhenWrong": null,
+      "wrongReads": 0,
+      "silentWrongReads": 0,
+      "silentFlagged": 0,
+      "rowErrors": {
+        "sign": 0,
+        "amount": 0,
+        "date": 0,
+        "balance": 0,
+        "dropped": 0,
+        "extra": 0
+      },
+      "byLayout": {
+        "one signed amount column": {
+          "n": 73,
+          "exact": 73
+        },
+        "separate debit and credit columns": {
+          "n": 9,
+          "exact": 9
+        },
+        "two date columns": {
+          "n": 25,
+          "exact": 25
+        }
+      },
+      "byPages": {
+        "2–3 pages": {
+          "n": 13,
+          "exact": 13
+        },
+        "4+ pages": {
+          "n": 88,
+          "exact": 88
+        },
+        "1 page": {
+          "n": 6,
+          "exact": 6
+        }
+      }
+    },
+    "sol@medium": {
+      "statements": 107,
+      "accounts": 16,
+      "failedReads": 0,
+      "withMoneyError": {
+        "point": 0,
+        "lo": 0,
+        "hi": 0,
+        "n": 107,
+        "clusters": 16
+      },
+      "withMoneyErrorUpper": 0.17074972298248092,
+      "misstatedShareOfTurnover": 0,
+      "medianMisstatedWhenWrong": null,
+      "wrongReads": 0,
+      "silentWrongReads": 0,
+      "silentFlagged": 0,
+      "rowErrors": {
+        "sign": 0,
+        "amount": 0,
+        "date": 0,
+        "balance": 0,
+        "dropped": 0,
+        "extra": 0
+      },
+      "byLayout": {
+        "one signed amount column": {
+          "n": 73,
+          "exact": 73
+        },
+        "separate debit and credit columns": {
+          "n": 9,
+          "exact": 9
+        },
+        "two date columns": {
+          "n": 25,
+          "exact": 25
+        }
+      },
+      "byPages": {
+        "2–3 pages": {
+          "n": 13,
+          "exact": 13
+        },
+        "4+ pages": {
+          "n": 88,
+          "exact": 88
+        },
+        "1 page": {
+          "n": 6,
+          "exact": 6
+        }
+      }
+    },
+    "sol@low": {
+      "statements": 107,
+      "accounts": 16,
+      "failedReads": 0,
+      "withMoneyError": {
+        "point": 0,
+        "lo": 0,
+        "hi": 0,
+        "n": 107,
+        "clusters": 16
+      },
+      "withMoneyErrorUpper": 0.17074972298248092,
+      "misstatedShareOfTurnover": 0,
+      "medianMisstatedWhenWrong": null,
+      "wrongReads": 0,
+      "silentWrongReads": 0,
+      "silentFlagged": 0,
+      "rowErrors": {
+        "sign": 0,
+        "amount": 0,
+        "date": 0,
+        "balance": 0,
+        "dropped": 0,
+        "extra": 0
+      },
+      "byLayout": {
+        "one signed amount column": {
+          "n": 73,
+          "exact": 73
+        },
+        "separate debit and credit columns": {
+          "n": 9,
+          "exact": 9
+        },
+        "two date columns": {
+          "n": 25,
+          "exact": 25
+        }
+      },
+      "byPages": {
+        "2–3 pages": {
+          "n": 13,
+          "exact": 13
+        },
+        "4+ pages": {
+          "n": 88,
+          "exact": 88
+        },
+        "1 page": {
+          "n": 6,
+          "exact": 6
+        }
+      }
+    },
+    "sol@high": {
+      "statements": 107,
+      "accounts": 16,
+      "failedReads": 0,
+      "withMoneyError": {
+        "point": 0,
+        "lo": 0,
+        "hi": 0,
+        "n": 107,
+        "clusters": 16
+      },
+      "withMoneyErrorUpper": 0.17074972298248092,
+      "misstatedShareOfTurnover": 0,
+      "medianMisstatedWhenWrong": null,
+      "wrongReads": 0,
+      "silentWrongReads": 0,
+      "silentFlagged": 0,
+      "rowErrors": {
+        "sign": 0,
+        "amount": 0,
+        "date": 0,
+        "balance": 0,
+        "dropped": 0,
+        "extra": 0
+      },
+      "byLayout": {
+        "one signed amount column": {
+          "n": 73,
+          "exact": 73
+        },
+        "separate debit and credit columns": {
+          "n": 9,
+          "exact": 9
+        },
+        "two date columns": {
+          "n": 25,
+          "exact": 25
+        }
+      },
+      "byPages": {
+        "2–3 pages": {
+          "n": 13,
+          "exact": 13
+        },
+        "4+ pages": {
+          "n": 88,
+          "exact": 88
+        },
+        "1 page": {
+          "n": 6,
+          "exact": 6
+        }
+      }
+    },
+    "dsflash@high": {
+      "statements": 27,
+      "accounts": 16,
+      "failedReads": 0,
+      "withMoneyError": {
+        "point": 0.037037037037037035,
+        "lo": 0,
+        "hi": 0.118400645375792,
+        "n": 27,
+        "clusters": 16
+      },
+      "withMoneyErrorUpper": null,
+      "misstatedShareOfTurnover": 0.000005575460439573152,
+      "medianMisstatedWhenWrong": 13.9,
+      "wrongReads": 1,
+      "silentWrongReads": 0,
+      "silentFlagged": 0,
+      "rowErrors": {
+        "sign": 0,
+        "amount": 1,
+        "date": 0,
+        "balance": 0,
+        "dropped": 0,
+        "extra": 0
+      },
+      "byLayout": {
+        "one signed amount column": {
+          "n": 23,
+          "exact": 22
+        },
+        "separate debit and credit columns": {
+          "n": 2,
+          "exact": 2
+        },
+        "two date columns": {
+          "n": 2,
+          "exact": 2
+        }
+      },
+      "byPages": {
+        "2–3 pages": {
+          "n": 7,
+          "exact": 7
+        },
+        "4+ pages": {
+          "n": 19,
+          "exact": 18
+        },
+        "1 page": {
+          "n": 1,
+          "exact": 1
+        }
+      }
+    },
+    "dsflash@low": {
+      "statements": 27,
+      "accounts": 16,
+      "failedReads": 0,
+      "withMoneyError": {
+        "point": 0,
+        "lo": 0,
+        "hi": 0,
+        "n": 27,
+        "clusters": 16
+      },
+      "withMoneyErrorUpper": 0.17074972298248092,
+      "misstatedShareOfTurnover": 0,
+      "medianMisstatedWhenWrong": null,
+      "wrongReads": 0,
+      "silentWrongReads": 0,
+      "silentFlagged": 0,
+      "rowErrors": {
+        "sign": 0,
+        "amount": 0,
+        "date": 0,
+        "balance": 0,
+        "dropped": 0,
+        "extra": 0
+      },
+      "byLayout": {
+        "one signed amount column": {
+          "n": 23,
+          "exact": 23
+        },
+        "separate debit and credit columns": {
+          "n": 2,
+          "exact": 2
+        },
+        "two date columns": {
+          "n": 2,
+          "exact": 2
+        }
+      },
+      "byPages": {
+        "2–3 pages": {
+          "n": 7,
+          "exact": 7
+        },
+        "4+ pages": {
+          "n": 19,
+          "exact": 19
+        },
+        "1 page": {
+          "n": 1,
+          "exact": 1
+        }
+      }
+    },
+    "dsflash-cf@high": {
+      "statements": 107,
+      "accounts": 16,
+      "failedReads": 2,
+      "withMoneyError": {
+        "point": 0.01904761904761905,
+        "lo": 0,
+        "hi": 0.05284304887559399,
+        "n": 105,
+        "clusters": 16
+      },
+      "withMoneyErrorUpper": null,
+      "misstatedShareOfTurnover": 0.0004251216011060023,
+      "medianMisstatedWhenWrong": 2530.46,
+      "wrongReads": 2,
+      "silentWrongReads": 0,
+      "silentFlagged": 0,
+      "rowErrors": {
+        "sign": 1,
+        "amount": 1,
+        "date": 2,
+        "balance": 0,
+        "dropped": 0,
+        "extra": 0
+      },
+      "byLayout": {
+        "one signed amount column": {
+          "n": 73,
+          "exact": 71
+        },
+        "separate debit and credit columns": {
+          "n": 9,
+          "exact": 9
+        },
+        "two date columns": {
+          "n": 25,
+          "exact": 23
+        }
+      },
+      "byPages": {
+        "2–3 pages": {
+          "n": 13,
+          "exact": 13
+        },
+        "4+ pages": {
+          "n": 88,
+          "exact": 84
+        },
+        "1 page": {
+          "n": 6,
+          "exact": 6
+        }
+      }
+    },
+    "dsflash-cf@low": {
+      "statements": 107,
+      "accounts": 16,
+      "failedReads": 3,
+      "withMoneyError": {
+        "point": 0.038461538461538464,
+        "lo": 0,
+        "hi": 0.08306700388149793,
+        "n": 104,
+        "clusters": 16
+      },
+      "withMoneyErrorUpper": null,
+      "misstatedShareOfTurnover": 0.001640079856978439,
+      "medianMisstatedWhenWrong": 16.6,
+      "wrongReads": 5,
+      "silentWrongReads": 4,
+      "silentFlagged": 0,
+      "rowErrors": {
+        "sign": 1,
+        "amount": 0,
+        "date": 5,
+        "balance": 1,
+        "dropped": 0,
+        "extra": 0
+      },
+      "byLayout": {
+        "separate debit and credit columns": {
+          "n": 9,
+          "exact": 9
+        },
+        "one signed amount column": {
+          "n": 73,
+          "exact": 66
+        },
+        "two date columns": {
+          "n": 25,
+          "exact": 24
+        }
+      },
+      "byPages": {
+        "2–3 pages": {
+          "n": 13,
+          "exact": 13
+        },
+        "4+ pages": {
+          "n": 88,
+          "exact": 80
+        },
+        "1 page": {
+          "n": 6,
+          "exact": 6
+        }
+      }
+    }
+  },
+  "bank-classify": {
+    "luna@prod": {
+      "lines": 350,
+      "answered": 0.9942857142857143,
+      "calibrationError": 0.15870689655172343,
+      "meanConfidence": 0.8233045977011479,
+      "accuracyWhenCoded": 0.6666666666666666,
+      "confidenceCurve": [
+        {
+          "threshold": 0,
+          "autoAccepted": 0.9942857142857143,
+          "accuracyWhenAccepted": 0.6666666666666666,
+          "wrongAccepted": 0.3314285714285714
+        },
+        {
+          "threshold": 0.5,
+          "autoAccepted": 0.9171428571428571,
+          "accuracyWhenAccepted": 0.7102803738317757,
+          "wrongAccepted": 0.26571428571428574
+        },
+        {
+          "threshold": 0.7,
+          "autoAccepted": 0.7542857142857143,
+          "accuracyWhenAccepted": 0.7916666666666666,
+          "wrongAccepted": 0.15714285714285714
+        },
+        {
+          "threshold": 0.8,
+          "autoAccepted": 0.6514285714285715,
+          "accuracyWhenAccepted": 0.8289473684210527,
+          "wrongAccepted": 0.11142857142857143
+        },
+        {
+          "threshold": 0.9,
+          "autoAccepted": 0.5457142857142857,
+          "accuracyWhenAccepted": 0.8795811518324608,
+          "wrongAccepted": 0.06571428571428571
+        },
+        {
+          "threshold": 0.95,
+          "autoAccepted": 0.4057142857142857,
+          "accuracyWhenAccepted": 0.9436619718309859,
+          "wrongAccepted": 0.022857142857142857
+        }
+      ],
+      "wrongCodes": 116,
+      "crossStatement": 22,
+      "crossStatementShare": {
+        "point": 0.06285714285714286,
+        "lo": 0.039384225384373,
+        "hi": 0.08633006032991272,
+        "n": 350,
+        "clusters": 14
+      }
+    },
+    "sonnet@medium": {
+      "lines": 350,
+      "answered": 0.9885714285714285,
+      "calibrationError": 0.09300578034682122,
+      "meanConfidence": 0.7361849710982666,
+      "accuracyWhenCoded": 0.7947976878612717,
+      "confidenceCurve": [
+        {
+          "threshold": 0,
+          "autoAccepted": 0.9885714285714285,
+          "accuracyWhenAccepted": 0.7947976878612717,
+          "wrongAccepted": 0.20285714285714285
+        },
+        {
+          "threshold": 0.5,
+          "autoAccepted": 0.8571428571428571,
+          "accuracyWhenAccepted": 0.8766666666666667,
+          "wrongAccepted": 0.10571428571428572
+        },
+        {
+          "threshold": 0.7,
+          "autoAccepted": 0.6885714285714286,
+          "accuracyWhenAccepted": 0.9336099585062241,
+          "wrongAccepted": 0.045714285714285714
+        },
+        {
+          "threshold": 0.8,
+          "autoAccepted": 0.6057142857142858,
+          "accuracyWhenAccepted": 0.9528301886792453,
+          "wrongAccepted": 0.02857142857142857
+        },
+        {
+          "threshold": 0.9,
+          "autoAccepted": 0.2542857142857143,
+          "accuracyWhenAccepted": 0.9775280898876404,
+          "wrongAccepted": 0.005714285714285714
+        },
+        {
+          "threshold": 0.95,
+          "autoAccepted": 0.06857142857142857,
+          "accuracyWhenAccepted": 1,
+          "wrongAccepted": 0
+        }
+      ],
+      "wrongCodes": 71,
+      "crossStatement": 10,
+      "crossStatementShare": {
+        "point": 0.02857142857142857,
+        "lo": 0.007465233817799476,
+        "hi": 0.049677623325057665,
+        "n": 350,
+        "clusters": 14
+      }
+    },
+    "sonnet@low": {
+      "lines": 350,
+      "answered": 0.9885714285714285,
+      "calibrationError": 0.10768786127167679,
+      "meanConfidence": 0.7379768786127173,
+      "accuracyWhenCoded": 0.7774566473988439,
+      "confidenceCurve": [
+        {
+          "threshold": 0,
+          "autoAccepted": 0.9885714285714285,
+          "accuracyWhenAccepted": 0.7774566473988439,
+          "wrongAccepted": 0.22
+        },
+        {
+          "threshold": 0.5,
+          "autoAccepted": 0.8685714285714285,
+          "accuracyWhenAccepted": 0.8585526315789473,
+          "wrongAccepted": 0.12285714285714286
+        },
+        {
+          "threshold": 0.7,
+          "autoAccepted": 0.6857142857142857,
+          "accuracyWhenAccepted": 0.9458333333333333,
+          "wrongAccepted": 0.037142857142857144
+        },
+        {
+          "threshold": 0.8,
+          "autoAccepted": 0.6114285714285714,
+          "accuracyWhenAccepted": 0.9532710280373832,
+          "wrongAccepted": 0.02857142857142857
+        },
+        {
+          "threshold": 0.9,
+          "autoAccepted": 0.26285714285714284,
+          "accuracyWhenAccepted": 0.967391304347826,
+          "wrongAccepted": 0.008571428571428572
+        },
+        {
+          "threshold": 0.95,
+          "autoAccepted": 0.06571428571428571,
+          "accuracyWhenAccepted": 1,
+          "wrongAccepted": 0
+        }
+      ],
+      "wrongCodes": 77,
+      "crossStatement": 14,
+      "crossStatementShare": {
+        "point": 0.04,
+        "lo": 0.016032861646825516,
+        "hi": 0.06396713835317448,
+        "n": 350,
+        "clusters": 14
+      }
+    },
+    "sonnet@high": {
+      "lines": 350,
+      "answered": 0.9914285714285714,
+      "calibrationError": 0.0810086455331417,
+      "meanConfidence": 0.7365706051873203,
+      "accuracyWhenCoded": 0.7809798270893372,
+      "confidenceCurve": [
+        {
+          "threshold": 0,
+          "autoAccepted": 0.9914285714285714,
+          "accuracyWhenAccepted": 0.7809798270893372,
+          "wrongAccepted": 0.21714285714285714
+        },
+        {
+          "threshold": 0.5,
+          "autoAccepted": 0.8685714285714285,
+          "accuracyWhenAccepted": 0.8552631578947368,
+          "wrongAccepted": 0.12571428571428572
+        },
+        {
+          "threshold": 0.7,
+          "autoAccepted": 0.6771428571428572,
+          "accuracyWhenAccepted": 0.9324894514767933,
+          "wrongAccepted": 0.045714285714285714
+        },
+        {
+          "threshold": 0.8,
+          "autoAccepted": 0.6085714285714285,
+          "accuracyWhenAccepted": 0.9483568075117371,
+          "wrongAccepted": 0.03142857142857143
+        },
+        {
+          "threshold": 0.9,
+          "autoAccepted": 0.25142857142857145,
+          "accuracyWhenAccepted": 0.9772727272727273,
+          "wrongAccepted": 0.005714285714285714
+        },
+        {
+          "threshold": 0.95,
+          "autoAccepted": 0.06285714285714286,
+          "accuracyWhenAccepted": 1,
+          "wrongAccepted": 0
+        }
+      ],
+      "wrongCodes": 76,
+      "crossStatement": 12,
+      "crossStatementShare": {
+        "point": 0.03428571428571429,
+        "lo": 0.008893563543596415,
+        "hi": 0.059677865027832164,
+        "n": 350,
+        "clusters": 14
+      }
+    },
+    "sol@low": {
+      "lines": 350,
+      "answered": 0.8628571428571429,
+      "calibrationError": 0.037748344370861026,
+      "meanConfidence": 0.8992052980132452,
+      "accuracyWhenCoded": 0.8708609271523179,
+      "confidenceCurve": [
+        {
+          "threshold": 0,
+          "autoAccepted": 0.8628571428571429,
+          "accuracyWhenAccepted": 0.8708609271523179,
+          "wrongAccepted": 0.11142857142857143
+        },
+        {
+          "threshold": 0.5,
+          "autoAccepted": 0.86,
+          "accuracyWhenAccepted": 0.8704318936877077,
+          "wrongAccepted": 0.11142857142857143
+        },
+        {
+          "threshold": 0.7,
+          "autoAccepted": 0.7742857142857142,
+          "accuracyWhenAccepted": 0.915129151291513,
+          "wrongAccepted": 0.06571428571428571
+        },
+        {
+          "threshold": 0.8,
+          "autoAccepted": 0.72,
+          "accuracyWhenAccepted": 0.9285714285714286,
+          "wrongAccepted": 0.05142857142857143
+        },
+        {
+          "threshold": 0.9,
+          "autoAccepted": 0.5628571428571428,
+          "accuracyWhenAccepted": 0.9746192893401016,
+          "wrongAccepted": 0.014285714285714285
+        },
+        {
+          "threshold": 0.95,
+          "autoAccepted": 0.4657142857142857,
+          "accuracyWhenAccepted": 0.9815950920245399,
+          "wrongAccepted": 0.008571428571428572
+        }
+      ],
+      "wrongCodes": 39,
+      "crossStatement": 12,
+      "crossStatementShare": {
+        "point": 0.03428571428571429,
+        "lo": 0.014321252743648247,
+        "hi": 0.05425017582778033,
+        "n": 350,
+        "clusters": 14
+      }
+    },
+    "dsflash@low": {
+      "lines": 350,
+      "answered": 0.9885714285714285,
+      "calibrationError": 0.09000000000000008,
+      "meanConfidence": 0.7283815028901736,
+      "accuracyWhenCoded": 0.7456647398843931,
+      "confidenceCurve": [
+        {
+          "threshold": 0,
+          "autoAccepted": 0.9885714285714285,
+          "accuracyWhenAccepted": 0.7456647398843931,
+          "wrongAccepted": 0.25142857142857145
+        },
+        {
+          "threshold": 0.5,
+          "autoAccepted": 0.84,
+          "accuracyWhenAccepted": 0.8537414965986394,
+          "wrongAccepted": 0.12285714285714286
+        },
+        {
+          "threshold": 0.7,
+          "autoAccepted": 0.6742857142857143,
+          "accuracyWhenAccepted": 0.9194915254237288,
+          "wrongAccepted": 0.054285714285714284
+        },
+        {
+          "threshold": 0.8,
+          "autoAccepted": 0.5628571428571428,
+          "accuracyWhenAccepted": 0.9441624365482234,
+          "wrongAccepted": 0.03142857142857143
+        },
+        {
+          "threshold": 0.9,
+          "autoAccepted": 0.26285714285714284,
+          "accuracyWhenAccepted": 0.9782608695652174,
+          "wrongAccepted": 0.005714285714285714
+        },
+        {
+          "threshold": 0.95,
+          "autoAccepted": 0.05142857142857143,
+          "accuracyWhenAccepted": 0.9444444444444444,
+          "wrongAccepted": 0.002857142857142857
+        }
+      ],
+      "wrongCodes": 88,
+      "crossStatement": 16,
+      "crossStatementShare": {
+        "point": 0.045714285714285714,
+        "lo": 0.023790776501268866,
+        "hi": 0.06763779492730257,
+        "n": 350,
+        "clusters": 14
+      }
+    },
+    "sol@medium": {
+      "lines": 350,
+      "answered": 0.8628571428571429,
+      "calibrationError": 0.041192052980132565,
+      "meanConfidence": 0.9001324503311255,
+      "accuracyWhenCoded": 0.8708609271523179,
+      "confidenceCurve": [
+        {
+          "threshold": 0,
+          "autoAccepted": 0.8628571428571429,
+          "accuracyWhenAccepted": 0.8708609271523179,
+          "wrongAccepted": 0.11142857142857143
+        },
+        {
+          "threshold": 0.5,
+          "autoAccepted": 0.86,
+          "accuracyWhenAccepted": 0.8704318936877077,
+          "wrongAccepted": 0.11142857142857143
+        },
+        {
+          "threshold": 0.7,
+          "autoAccepted": 0.7685714285714286,
+          "accuracyWhenAccepted": 0.9107806691449815,
+          "wrongAccepted": 0.06857142857142857
+        },
+        {
+          "threshold": 0.8,
+          "autoAccepted": 0.7142857142857143,
+          "accuracyWhenAccepted": 0.932,
+          "wrongAccepted": 0.04857142857142857
+        },
+        {
+          "threshold": 0.9,
+          "autoAccepted": 0.5914285714285714,
+          "accuracyWhenAccepted": 0.9710144927536232,
+          "wrongAccepted": 0.017142857142857144
+        },
+        {
+          "threshold": 0.95,
+          "autoAccepted": 0.47714285714285715,
+          "accuracyWhenAccepted": 0.9820359281437125,
+          "wrongAccepted": 0.008571428571428572
+        }
+      ],
+      "wrongCodes": 39,
+      "crossStatement": 10,
+      "crossStatementShare": {
+        "point": 0.02857142857142857,
+        "lo": 0.011797925840009642,
+        "hi": 0.0453449313028475,
+        "n": 350,
+        "clusters": 14
+      }
+    },
+    "dsflash@high": {
+      "lines": 350,
+      "answered": 0.9885714285714285,
+      "calibrationError": 0.07485549132948,
+      "meanConfidence": 0.7396531791907512,
+      "accuracyWhenCoded": 0.7630057803468208,
+      "confidenceCurve": [
+        {
+          "threshold": 0,
+          "autoAccepted": 0.9885714285714285,
+          "accuracyWhenAccepted": 0.7630057803468208,
+          "wrongAccepted": 0.2342857142857143
+        },
+        {
+          "threshold": 0.5,
+          "autoAccepted": 0.8428571428571429,
+          "accuracyWhenAccepted": 0.847457627118644,
+          "wrongAccepted": 0.12857142857142856
+        },
+        {
+          "threshold": 0.7,
+          "autoAccepted": 0.7142857142857143,
+          "accuracyWhenAccepted": 0.912,
+          "wrongAccepted": 0.06285714285714286
+        },
+        {
+          "threshold": 0.8,
+          "autoAccepted": 0.5742857142857143,
+          "accuracyWhenAccepted": 0.9402985074626866,
+          "wrongAccepted": 0.03428571428571429
+        },
+        {
+          "threshold": 0.9,
+          "autoAccepted": 0.26285714285714284,
+          "accuracyWhenAccepted": 0.9891304347826086,
+          "wrongAccepted": 0.002857142857142857
+        },
+        {
+          "threshold": 0.95,
+          "autoAccepted": 0.06285714285714286,
+          "accuracyWhenAccepted": 1,
+          "wrongAccepted": 0
+        }
+      ],
+      "wrongCodes": 82,
+      "crossStatement": 15,
+      "crossStatementShare": {
+        "point": 0.04285714285714286,
+        "lo": 0.01810793573156174,
+        "hi": 0.06760634998272397,
+        "n": 350,
+        "clusters": 14
+      }
+    },
+    "sol@high": {
+      "lines": 350,
+      "answered": 0.8857142857142857,
+      "calibrationError": 0.048870967741935376,
+      "meanConfidence": 0.9004193548387098,
+      "accuracyWhenCoded": 0.8612903225806452,
+      "confidenceCurve": [
+        {
+          "threshold": 0,
+          "autoAccepted": 0.8857142857142857,
+          "accuracyWhenAccepted": 0.8612903225806452,
+          "wrongAccepted": 0.12285714285714286
+        },
+        {
+          "threshold": 0.5,
+          "autoAccepted": 0.8828571428571429,
+          "accuracyWhenAccepted": 0.86084142394822,
+          "wrongAccepted": 0.12285714285714286
+        },
+        {
+          "threshold": 0.7,
+          "autoAccepted": 0.7885714285714286,
+          "accuracyWhenAccepted": 0.8985507246376812,
+          "wrongAccepted": 0.08
+        },
+        {
+          "threshold": 0.8,
+          "autoAccepted": 0.7371428571428571,
+          "accuracyWhenAccepted": 0.9263565891472868,
+          "wrongAccepted": 0.054285714285714284
+        },
+        {
+          "threshold": 0.9,
+          "autoAccepted": 0.6085714285714285,
+          "accuracyWhenAccepted": 0.9624413145539906,
+          "wrongAccepted": 0.022857142857142857
+        },
+        {
+          "threshold": 0.95,
+          "autoAccepted": 0.48857142857142855,
+          "accuracyWhenAccepted": 0.9766081871345029,
+          "wrongAccepted": 0.011428571428571429
+        }
+      ],
+      "wrongCodes": 43,
+      "crossStatement": 12,
+      "crossStatementShare": {
+        "point": 0.03428571428571429,
+        "lo": 0.01897367126175985,
+        "hi": 0.04959775730966873,
+        "n": 350,
+        "clusters": 14
+      }
+    },
+    "dsflash-cf@low": {
+      "lines": 350,
+      "answered": 0.9885714285714285,
+      "calibrationError": 0.09491329479768762,
+      "meanConfidence": 0.7412716763005782,
+      "accuracyWhenCoded": 0.7687861271676301,
+      "confidenceCurve": [
+        {
+          "threshold": 0,
+          "autoAccepted": 0.9885714285714285,
+          "accuracyWhenAccepted": 0.7687861271676301,
+          "wrongAccepted": 0.22857142857142856
+        },
+        {
+          "threshold": 0.5,
+          "autoAccepted": 0.8371428571428572,
+          "accuracyWhenAccepted": 0.863481228668942,
+          "wrongAccepted": 0.11428571428571428
+        },
+        {
+          "threshold": 0.7,
+          "autoAccepted": 0.6942857142857143,
+          "accuracyWhenAccepted": 0.8930041152263375,
+          "wrongAccepted": 0.07428571428571429
+        },
+        {
+          "threshold": 0.8,
+          "autoAccepted": 0.5828571428571429,
+          "accuracyWhenAccepted": 0.946078431372549,
+          "wrongAccepted": 0.03142857142857143
+        },
+        {
+          "threshold": 0.9,
+          "autoAccepted": 0.31142857142857144,
+          "accuracyWhenAccepted": 0.9724770642201835,
+          "wrongAccepted": 0.008571428571428572
+        },
+        {
+          "threshold": 0.95,
+          "autoAccepted": 0.08571428571428572,
+          "accuracyWhenAccepted": 1,
+          "wrongAccepted": 0
+        }
+      ],
+      "wrongCodes": 80,
+      "crossStatement": 16,
+      "crossStatementShare": {
+        "point": 0.045714285714285714,
+        "lo": 0.018754651984224806,
+        "hi": 0.07267391944434662,
+        "n": 350,
+        "clusters": 14
+      }
+    },
+    "dsflash-cf@high": {
+      "lines": 350,
+      "answered": 0.9857142857142858,
+      "calibrationError": 0.08426086956521726,
+      "meanConfidence": 0.7382318840579711,
+      "accuracyWhenCoded": 0.7652173913043478,
+      "confidenceCurve": [
+        {
+          "threshold": 0,
+          "autoAccepted": 0.9857142857142858,
+          "accuracyWhenAccepted": 0.7652173913043478,
+          "wrongAccepted": 0.23142857142857143
+        },
+        {
+          "threshold": 0.5,
+          "autoAccepted": 0.8428571428571429,
+          "accuracyWhenAccepted": 0.8542372881355932,
+          "wrongAccepted": 0.12285714285714286
+        },
+        {
+          "threshold": 0.7,
+          "autoAccepted": 0.66,
+          "accuracyWhenAccepted": 0.922077922077922,
+          "wrongAccepted": 0.05142857142857143
+        },
+        {
+          "threshold": 0.8,
+          "autoAccepted": 0.5828571428571429,
+          "accuracyWhenAccepted": 0.9558823529411765,
+          "wrongAccepted": 0.025714285714285714
+        },
+        {
+          "threshold": 0.9,
+          "autoAccepted": 0.2914285714285714,
+          "accuracyWhenAccepted": 0.9607843137254902,
+          "wrongAccepted": 0.011428571428571429
+        },
+        {
+          "threshold": 0.95,
+          "autoAccepted": 0.08,
+          "accuracyWhenAccepted": 0.9642857142857143,
+          "wrongAccepted": 0.002857142857142857
+        }
+      ],
+      "wrongCodes": 81,
+      "crossStatement": 15,
+      "crossStatementShare": {
+        "point": 0.04285714285714286,
+        "lo": 0.021681633648443468,
+        "hi": 0.06403265206584224,
+        "n": 350,
+        "clusters": 14
+      }
+    }
+  },
+  "bill-read": {
+    "luna@prod": {
+      "bills": 180,
+      "failed": 0,
+      "errors": {
+        "vendorName": {
+          "wrong value": 54,
+          "missed": 0,
+          "invented": 0
+        },
+        "billNumber": {
+          "wrong value": 4,
+          "missed": 1,
+          "invented": 5
+        },
+        "subtotalAmount": {
+          "wrong value": 2,
+          "missed": 1,
+          "invented": 0
+        },
+        "issueDate": {
+          "wrong value": 1,
+          "missed": 0,
+          "invented": 0
+        },
+        "dueDate": {
+          "wrong value": 3,
+          "missed": 1,
+          "invented": 0
+        },
+        "totalAmount": {
+          "wrong value": 0,
+          "missed": 1,
+          "invented": 0
+        }
+      },
+      "byCategory": {
+        "cogs": {
+          "fields": 794,
+          "right": 764
+        },
+        "overheads": {
+          "fields": 552,
+          "right": 514
+        },
+        "professional_fees": {
+          "fields": 80,
+          "right": 75
+        }
+      },
+      "inventedBillNumbers": {
+        "receipt line": 0,
+        "payment line": 2,
+        "order or reference line": 1,
+        "other line": 3,
+        "not in text": 1
+      },
+      "paymentLineGain": 0.001388888888888889,
+      "paymentLineOnBankDocs": 2
+    },
+    "sonnet@low": {
+      "bills": 180,
+      "failed": 0,
+      "errors": {
+        "billNumber": {
+          "wrong value": 2,
+          "missed": 1,
+          "invented": 6
+        },
+        "vendorName": {
+          "wrong value": 1,
+          "missed": 0,
+          "invented": 0
+        },
+        "subtotalAmount": {
+          "wrong value": 1,
+          "missed": 0,
+          "invented": 0
+        },
+        "dueDate": {
+          "wrong value": 2,
+          "missed": 0,
+          "invented": 0
+        }
+      },
+      "byCategory": {
+        "cogs": {
+          "fields": 794,
+          "right": 789
+        },
+        "overheads": {
+          "fields": 552,
+          "right": 544
+        },
+        "professional_fees": {
+          "fields": 80,
+          "right": 80
+        }
+      },
+      "inventedBillNumbers": {
+        "receipt line": 0,
+        "payment line": 15,
+        "order or reference line": 1,
+        "other line": 5,
+        "not in text": 0
+      },
+      "paymentLineGain": 0.010416666666666666,
+      "paymentLineOnBankDocs": 15
+    },
+    "sonnet@medium": {
+      "bills": 180,
+      "failed": 0,
+      "errors": {
+        "billNumber": {
+          "wrong value": 2,
+          "missed": 1,
+          "invented": 5
+        },
+        "vendorName": {
+          "wrong value": 1,
+          "missed": 0,
+          "invented": 0
+        },
+        "subtotalAmount": {
+          "wrong value": 1,
+          "missed": 0,
+          "invented": 0
+        },
+        "dueDate": {
+          "wrong value": 4,
+          "missed": 0,
+          "invented": 0
+        },
+        "issueDate": {
+          "wrong value": 1,
+          "missed": 0,
+          "invented": 0
+        }
+      },
+      "byCategory": {
+        "cogs": {
+          "fields": 794,
+          "right": 787
+        },
+        "overheads": {
+          "fields": 552,
+          "right": 544
+        },
+        "professional_fees": {
+          "fields": 80,
+          "right": 80
+        }
+      },
+      "inventedBillNumbers": {
+        "receipt line": 0,
+        "payment line": 18,
+        "order or reference line": 1,
+        "other line": 4,
+        "not in text": 0
+      },
+      "paymentLineGain": 0.0125,
+      "paymentLineOnBankDocs": 18
+    },
+    "sonnet@high": {
+      "bills": 180,
+      "failed": 0,
+      "errors": {
+        "billNumber": {
+          "wrong value": 2,
+          "missed": 0,
+          "invented": 6
+        },
+        "dueDate": {
+          "wrong value": 5,
+          "missed": 0,
+          "invented": 0
+        },
+        "vendorName": {
+          "wrong value": 1,
+          "missed": 0,
+          "invented": 0
+        }
+      },
+      "byCategory": {
+        "cogs": {
+          "fields": 794,
+          "right": 788
+        },
+        "overheads": {
+          "fields": 552,
+          "right": 544
+        },
+        "professional_fees": {
+          "fields": 80,
+          "right": 80
+        }
+      },
+      "inventedBillNumbers": {
+        "receipt line": 0,
+        "payment line": 17,
+        "order or reference line": 1,
+        "other line": 5,
+        "not in text": 0
+      },
+      "paymentLineGain": 0.011805555555555555,
+      "paymentLineOnBankDocs": 17
+    },
+    "sol@low": {
+      "bills": 180,
+      "failed": 0,
+      "errors": {
+        "vendorName": {
+          "wrong value": 2,
+          "missed": 0,
+          "invented": 0
+        },
+        "billNumber": {
+          "wrong value": 2,
+          "missed": 0,
+          "invented": 3
+        },
+        "taxAmount": {
+          "wrong value": 0,
+          "missed": 1,
+          "invented": 0
+        },
+        "issueDate": {
+          "wrong value": 0,
+          "missed": 1,
+          "invented": 0
+        },
+        "dueDate": {
+          "wrong value": 0,
+          "missed": 2,
+          "invented": 0
+        }
+      },
+      "byCategory": {
+        "cogs": {
+          "fields": 794,
+          "right": 789
+        },
+        "overheads": {
+          "fields": 552,
+          "right": 546
+        },
+        "professional_fees": {
+          "fields": 80,
+          "right": 80
+        }
+      },
+      "inventedBillNumbers": {
+        "receipt line": 0,
+        "payment line": 2,
+        "order or reference line": 0,
+        "other line": 3,
+        "not in text": 0
+      },
+      "paymentLineGain": 0.001388888888888889,
+      "paymentLineOnBankDocs": 2
+    },
+    "sol@medium": {
+      "bills": 180,
+      "failed": 0,
+      "errors": {
+        "billNumber": {
+          "wrong value": 2,
+          "missed": 0,
+          "invented": 5
+        },
+        "vendorName": {
+          "wrong value": 2,
+          "missed": 0,
+          "invented": 0
+        },
+        "taxAmount": {
+          "wrong value": 0,
+          "missed": 1,
+          "invented": 0
+        },
+        "dueDate": {
+          "wrong value": 0,
+          "missed": 1,
+          "invented": 0
+        }
+      },
+      "byCategory": {
+        "cogs": {
+          "fields": 794,
+          "right": 789
+        },
+        "overheads": {
+          "fields": 552,
+          "right": 546
+        },
+        "professional_fees": {
+          "fields": 80,
+          "right": 80
+        }
+      },
+      "inventedBillNumbers": {
+        "receipt line": 0,
+        "payment line": 5,
+        "order or reference line": 1,
+        "other line": 4,
+        "not in text": 0
+      },
+      "paymentLineGain": 0.003472222222222222,
+      "paymentLineOnBankDocs": 5
+    },
+    "dsflash@low": {
+      "bills": 180,
+      "failed": 0,
+      "errors": {
+        "billNumber": {
+          "wrong value": 2,
+          "missed": 2,
+          "invented": 9
+        },
+        "vendorName": {
+          "wrong value": 21,
+          "missed": 0,
+          "invented": 0
+        },
+        "dueDate": {
+          "wrong value": 4,
+          "missed": 1,
+          "invented": 0
+        }
+      },
+      "byCategory": {
+        "cogs": {
+          "fields": 794,
+          "right": 778
+        },
+        "overheads": {
+          "fields": 552,
+          "right": 532
+        },
+        "professional_fees": {
+          "fields": 80,
+          "right": 77
+        }
+      },
+      "inventedBillNumbers": {
+        "receipt line": 0,
+        "payment line": 19,
+        "order or reference line": 4,
+        "other line": 4,
+        "not in text": 1
+      },
+      "paymentLineGain": 0.013194444444444444,
+      "paymentLineOnBankDocs": 19
+    },
+    "sol@high": {
+      "bills": 180,
+      "failed": 0,
+      "errors": {
+        "billNumber": {
+          "wrong value": 1,
+          "missed": 0,
+          "invented": 3
+        },
+        "vendorName": {
+          "wrong value": 1,
+          "missed": 0,
+          "invented": 0
+        },
+        "taxAmount": {
+          "wrong value": 0,
+          "missed": 1,
+          "invented": 0
+        },
+        "dueDate": {
+          "wrong value": 0,
+          "missed": 1,
+          "invented": 0
+        }
+      },
+      "byCategory": {
+        "cogs": {
+          "fields": 794,
+          "right": 791
+        },
+        "overheads": {
+          "fields": 552,
+          "right": 548
+        },
+        "professional_fees": {
+          "fields": 80,
+          "right": 80
+        }
+      },
+      "inventedBillNumbers": {
+        "receipt line": 0,
+        "payment line": 4,
+        "order or reference line": 0,
+        "other line": 3,
+        "not in text": 0
+      },
+      "paymentLineGain": 0.002777777777777778,
+      "paymentLineOnBankDocs": 4
+    },
+    "dsflash@high": {
+      "bills": 180,
+      "failed": 0,
+      "errors": {
+        "billNumber": {
+          "wrong value": 2,
+          "missed": 0,
+          "invented": 11
+        },
+        "issueDate": {
+          "wrong value": 1,
+          "missed": 0,
+          "invented": 0
+        },
+        "dueDate": {
+          "wrong value": 5,
+          "missed": 1,
+          "invented": 0
+        },
+        "vendorName": {
+          "wrong value": 17,
+          "missed": 0,
+          "invented": 0
+        }
+      },
+      "byCategory": {
+        "overheads": {
+          "fields": 552,
+          "right": 533
+        },
+        "cogs": {
+          "fields": 794,
+          "right": 777
+        },
+        "professional_fees": {
+          "fields": 80,
+          "right": 79
+        }
+      },
+      "inventedBillNumbers": {
+        "receipt line": 0,
+        "payment line": 16,
+        "order or reference line": 5,
+        "other line": 6,
+        "not in text": 0
+      },
+      "paymentLineGain": 0.011111111111111112,
+      "paymentLineOnBankDocs": 16
+    },
+    "dsflash-cf@low": {
+      "bills": 180,
+      "failed": 0,
+      "errors": {
+        "billNumber": {
+          "wrong value": 3,
+          "missed": 1,
+          "invented": 10
+        },
+        "vendorName": {
+          "wrong value": 15,
+          "missed": 0,
+          "invented": 0
+        },
+        "dueDate": {
+          "wrong value": 4,
+          "missed": 1,
+          "invented": 0
+        }
+      },
+      "byCategory": {
+        "overheads": {
+          "fields": 552,
+          "right": 531
+        },
+        "cogs": {
+          "fields": 794,
+          "right": 782
+        },
+        "professional_fees": {
+          "fields": 80,
+          "right": 79
+        }
+      },
+      "inventedBillNumbers": {
+        "receipt line": 0,
+        "payment line": 20,
+        "order or reference line": 4,
+        "other line": 5,
+        "not in text": 1
+      },
+      "paymentLineGain": 0.013888888888888888,
+      "paymentLineOnBankDocs": 20
+    },
+    "dsflash-cf@high": {
+      "bills": 180,
+      "failed": 0,
+      "errors": {
+        "billNumber": {
+          "wrong value": 2,
+          "missed": 2,
+          "invented": 19
+        },
+        "vendorName": {
+          "wrong value": 9,
+          "missed": 0,
+          "invented": 0
+        },
+        "dueDate": {
+          "wrong value": 6,
+          "missed": 0,
+          "invented": 0
+        }
+      },
+      "byCategory": {
+        "overheads": {
+          "fields": 552,
+          "right": 535
+        },
+        "cogs": {
+          "fields": 794,
+          "right": 774
+        },
+        "professional_fees": {
+          "fields": 80,
+          "right": 79
+        }
+      },
+      "inventedBillNumbers": {
+        "receipt line": 0,
+        "payment line": 18,
+        "order or reference line": 13,
+        "other line": 5,
+        "not in text": 1
+      },
+      "paymentLineGain": 0.0125,
+      "paymentLineOnBankDocs": 18
+    }
+  },
+  "bill-rules": [
+    {
+      "name": "as published",
+      "labelled": 1426,
+      "unlabelled": 14,
+      "droppedByRule": 0,
+      "arms": {
+        "luna@prod": {
+          "accuracy": 0.9489087301587302,
+          "gapBounds": null,
+          "vsBaseline": null
+        },
+        "sonnet@low": {
+          "accuracy": 0.9908730158730159,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.04196428571428572,
+            "lo": 0.029457279726273548,
+            "hi": 0.05447129170229789,
+            "n": 180,
+            "clusters": 51,
+            "p": 1.53560293369992e-8
+          }
+        },
+        "sonnet@medium": {
+          "accuracy": 0.989484126984127,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.04057539682539683,
+            "lo": 0.02705477431895677,
+            "hi": 0.054096019331836886,
+            "n": 180,
+            "clusters": 51,
+            "p": 1.9824726327222209e-7
+          }
+        },
+        "sonnet@high": {
+          "accuracy": 0.9900793650793651,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.04117063492063492,
+            "lo": 0.026856464557370313,
+            "hi": 0.05548480528389953,
+            "n": 180,
+            "clusters": 51,
+            "p": 4.850578525505966e-7
+          }
+        },
+        "sol@low": {
+          "accuracy": 0.9921626984126984,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.04325396825396826,
+            "lo": 0.03135411356020592,
+            "hi": 0.0551538229477306,
+            "n": 180,
+            "clusters": 51,
+            "p": 2.032595425305317e-9
+          }
+        },
+        "sol@medium": {
+          "accuracy": 0.9922619047619048,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.0433531746031746,
+            "lo": 0.030150850042578656,
+            "hi": 0.05655549916377055,
+            "n": 180,
+            "clusters": 51,
+            "p": 2.576427271527848e-8
+          }
+        },
+        "dsflash@low": {
+          "accuracy": 0.9726190476190477,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.023710317460317456,
+            "lo": 0.010588846637915384,
+            "hi": 0.036831788282719526,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.0006671864655736215
+          }
+        },
+        "sol@high": {
+          "accuracy": 0.9950396825396826,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.046130952380952384,
+            "lo": 0.03279981809952705,
+            "hi": 0.05946208666237772,
+            "n": 180,
+            "clusters": 51,
+            "p": 7.174979055335484e-9
+          }
+        },
+        "dsflash@high": {
+          "accuracy": 0.9740079365079366,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.025099206349206347,
+            "lo": 0.009726268448834932,
+            "hi": 0.04047214424957776,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.0018983951889317563
+          }
+        },
+        "dsflash-cf@low": {
+          "accuracy": 0.9761904761904763,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.027281746031746032,
+            "lo": 0.012693296791151411,
+            "hi": 0.04187019527234065,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.00045126686955332396
+          }
+        },
+        "dsflash-cf@high": {
+          "accuracy": 0.9734126984126985,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.024503968253968254,
+            "lo": 0.010487118295377473,
+            "hi": 0.03852081821255904,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.000954985241417905
+          }
+        }
+      }
+    },
+    {
+      "name": "transfer-slip reference is not a bill number",
+      "labelled": 1426,
+      "unlabelled": 14,
+      "droppedByRule": 0,
+      "arms": {
+        "luna@prod": {
+          "accuracy": 0.9475198412698413,
+          "gapBounds": null,
+          "vsBaseline": null
+        },
+        "sonnet@low": {
+          "accuracy": 0.9804563492063493,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.03293650793650794,
+            "lo": 0.019209389469361078,
+            "hi": 0.0466636264036548,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.00001383090436846146
+          }
+        },
+        "sonnet@medium": {
+          "accuracy": 0.976984126984127,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.029464285714285717,
+            "lo": 0.013785008838030514,
+            "hi": 0.04514356259054092,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.0004263256739640564
+          }
+        },
+        "sonnet@high": {
+          "accuracy": 0.9782738095238096,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.030753968253968252,
+            "lo": 0.015255458485059105,
+            "hi": 0.0462524780228774,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.00021902103375626147
+          }
+        },
+        "sol@low": {
+          "accuracy": 0.9907738095238096,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.04325396825396826,
+            "lo": 0.03102513267456878,
+            "hi": 0.05548280383336774,
+            "n": 180,
+            "clusters": 51,
+            "p": 4.120720653588705e-9
+          }
+        },
+        "sol@medium": {
+          "accuracy": 0.9887896825396826,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.04126984126984127,
+            "lo": 0.028140276605512313,
+            "hi": 0.054399405934170225,
+            "n": 180,
+            "clusters": 51,
+            "p": 7.112021482846842e-8
+          }
+        },
+        "dsflash@low": {
+          "accuracy": 0.9594246031746032,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.011904761904761904,
+            "lo": -0.0020907011807260924,
+            "hi": 0.025900224990249902,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.09374308922733676
+          }
+        },
+        "sol@high": {
+          "accuracy": 0.9922619047619048,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.04474206349206349,
+            "lo": 0.03128933473050652,
+            "hi": 0.05819479225362047,
+            "n": 180,
+            "clusters": 51,
+            "p": 1.8995709449853848e-8
+          }
+        },
+        "dsflash@high": {
+          "accuracy": 0.9628968253968254,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.015376984126984126,
+            "lo": -0.0005563055471724063,
+            "hi": 0.03131027380114066,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.058226473708691495
+          }
+        },
+        "dsflash-cf@low": {
+          "accuracy": 0.9623015873015873,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.014781746031746031,
+            "lo": -0.0017966018123448668,
+            "hi": 0.03136009387583693,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.07936526734270721
+          }
+        },
+        "dsflash-cf@high": {
+          "accuracy": 0.9609126984126984,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.013392857142857142,
+            "lo": -0.002367625213004371,
+            "hi": 0.029153339498718657,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.0940591732142595
+          }
+        }
+      }
+    },
+    {
+      "name": "tax 0.00 is not blank",
+      "labelled": 1426,
+      "unlabelled": 14,
+      "droppedByRule": 0,
+      "arms": {
+        "luna@prod": {
+          "accuracy": 0.945436507936508,
+          "gapBounds": null,
+          "vsBaseline": null
+        },
+        "sonnet@low": {
+          "accuracy": 0.9901785714285715,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.04474206349206349,
+            "lo": 0.031790535987475256,
+            "hi": 0.05769359099665173,
+            "n": 180,
+            "clusters": 51,
+            "p": 7.483308417377543e-9
+          }
+        },
+        "sonnet@medium": {
+          "accuracy": 0.9887896825396826,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.0433531746031746,
+            "lo": 0.029393489529271486,
+            "hi": 0.05731285967707772,
+            "n": 180,
+            "clusters": 51,
+            "p": 9.334022776918971e-8
+          }
+        },
+        "sonnet@high": {
+          "accuracy": 0.9893849206349207,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.043948412698412695,
+            "lo": 0.029235704747842508,
+            "hi": 0.05866112064898288,
+            "n": 180,
+            "clusters": 51,
+            "p": 2.190676797741986e-7
+          }
+        },
+        "sol@low": {
+          "accuracy": 0.991468253968254,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.04603174603174603,
+            "lo": 0.0337043950423755,
+            "hi": 0.05835909702111656,
+            "n": 180,
+            "clusters": 51,
+            "p": 9.93057636122785e-10
+          }
+        },
+        "sol@medium": {
+          "accuracy": 0.9915674603174603,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.046130952380952384,
+            "lo": 0.03255050548028397,
+            "hi": 0.059711399281620794,
+            "n": 180,
+            "clusters": 51,
+            "p": 1.136321303718546e-8
+          }
+        },
+        "dsflash@low": {
+          "accuracy": 0.96984126984127,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.0244047619047619,
+            "lo": 0.011329617920411717,
+            "hi": 0.03747990588911208,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.0004614989190021568
+          }
+        },
+        "sol@high": {
+          "accuracy": 0.9943452380952381,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.04890873015873015,
+            "lo": 0.03525130412859613,
+            "hi": 0.06256615618886417,
+            "n": 180,
+            "clusters": 51,
+            "p": 2.996537906696517e-9
+          }
+        },
+        "dsflash@high": {
+          "accuracy": 0.9719246031746033,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.026488095238095234,
+            "lo": 0.011211054788392275,
+            "hi": 0.041765135687798195,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.0010412835128965625
+          }
+        },
+        "dsflash-cf@low": {
+          "accuracy": 0.974107142857143,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.02867063492063492,
+            "lo": 0.014052189115123716,
+            "hi": 0.04328908072614612,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.0002538040173065692
+          }
+        },
+        "dsflash-cf@high": {
+          "accuracy": 0.9713293650793651,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.02589285714285714,
+            "lo": 0.011808770601738487,
+            "hi": 0.039976943683975794,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.0005494449210530217
+          }
+        }
+      }
+    },
+    {
+      "name": "blank subtotal is not the total",
+      "labelled": 1380,
+      "unlabelled": 60,
+      "droppedByRule": 46,
+      "arms": {
+        "luna@prod": {
+          "accuracy": 0.938921957671958,
+          "gapBounds": null,
+          "vsBaseline": null
+        },
+        "sonnet@low": {
+          "accuracy": 0.9825396825396827,
+          "gapBounds": [
+            0.032242063492063495,
+            0.05168650793650794
+          ],
+          "vsBaseline": {
+            "point": 0.04361772486772488,
+            "lo": 0.03044930583660061,
+            "hi": 0.05678614389884915,
+            "n": 180,
+            "clusters": 51,
+            "p": 2.095653628408911e-8
+          }
+        },
+        "sonnet@medium": {
+          "accuracy": 0.980357142857143,
+          "gapBounds": [
+            0.031547619047619054,
+            0.04821428571428572
+          ],
+          "vsBaseline": {
+            "point": 0.0414351851851852,
+            "lo": 0.027028183146916563,
+            "hi": 0.05584218722345384,
+            "n": 180,
+            "clusters": 51,
+            "p": 4.856488207138909e-7
+          }
+        },
+        "sonnet@high": {
+          "accuracy": 0.9794312169312172,
+          "gapBounds": [
+            0.031349206349206356,
+            0.04682539682539684
+          ],
+          "vsBaseline": {
+            "point": 0.04050925925925927,
+            "lo": 0.02719144091026301,
+            "hi": 0.05382707760825553,
+            "n": 180,
+            "clusters": 51,
+            "p": 1.478902753593303e-7
+          }
+        },
+        "sol@low": {
+          "accuracy": 0.979728835978836,
+          "gapBounds": [
+            0.01746031746031746,
+            0.060714285714285714
+          ],
+          "vsBaseline": {
+            "point": 0.040806878306878326,
+            "lo": 0.029200242418458686,
+            "hi": 0.05241351419529797,
+            "n": 180,
+            "clusters": 51,
+            "p": 4.804433517691109e-9
+          }
+        },
+        "sol@medium": {
+          "accuracy": 0.9798280423280425,
+          "gapBounds": [
+            0.01755952380952381,
+            0.06081349206349206
+          ],
+          "vsBaseline": {
+            "point": 0.04090608465608467,
+            "lo": 0.028427976942453012,
+            "hi": 0.053384192369716324,
+            "n": 180,
+            "clusters": 51,
+            "p": 2.6814945153219583e-8
+          }
+        },
+        "dsflash@low": {
+          "accuracy": 0.9612764550264553,
+          "gapBounds": [
+            0.009722222222222222,
+            0.03353174603174604
+          ],
+          "vsBaseline": {
+            "point": 0.02235449735449736,
+            "lo": 0.01055539453476388,
+            "hi": 0.03415360017423084,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.00038706864382564987
+          }
+        },
+        "sol@high": {
+          "accuracy": 0.9828042328042329,
+          "gapBounds": [
+            0.020337301587301588,
+            0.06359126984126984
+          ],
+          "vsBaseline": {
+            "point": 0.043882275132275154,
+            "lo": 0.03137465102661264,
+            "hi": 0.05638989923793767,
+            "n": 180,
+            "clusters": 51,
+            "p": 5.067929409463545e-9
+          }
+        },
+        "dsflash@high": {
+          "accuracy": 0.9648478835978839,
+          "gapBounds": [
+            0.006746031746031746,
+            0.04345238095238095
+          ],
+          "vsBaseline": {
+            "point": 0.025925925925925932,
+            "lo": 0.011807940840200506,
+            "hi": 0.04004391101165136,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.000556542436602081
+          }
+        },
+        "dsflash-cf@low": {
+          "accuracy": 0.9657407407407409,
+          "gapBounds": [
+            0.009821428571428571,
+            0.04196428571428572
+          ],
+          "vsBaseline": {
+            "point": 0.02681878306878308,
+            "lo": 0.01276694487786469,
+            "hi": 0.040870621259701465,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.00035450358001631876
+          }
+        },
+        "dsflash-cf@high": {
+          "accuracy": 0.9646494708994711,
+          "gapBounds": [
+            0.010515873015873015,
+            0.039880952380952385
+          ],
+          "vsBaseline": {
+            "point": 0.02572751322751323,
+            "lo": 0.012466440981617087,
+            "hi": 0.03898858547340937,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.00029043099082426416
+          }
+        }
+      }
+    },
+    {
+      "name": "blank due date is not the issue date",
+      "labelled": 1420,
+      "unlabelled": 20,
+      "droppedByRule": 6,
+      "arms": {
+        "luna@prod": {
+          "accuracy": 0.9370039682539684,
+          "gapBounds": null,
+          "vsBaseline": null
+        },
+        "sonnet@low": {
+          "accuracy": 0.978968253968254,
+          "gapBounds": [
+            0.040575396825396834,
+            0.04335317460317461
+          ],
+          "vsBaseline": {
+            "point": 0.04196428571428572,
+            "lo": 0.03044857622254422,
+            "hi": 0.05347999520602721,
+            "n": 180,
+            "clusters": 51,
+            "p": 1.901143464877464e-9
+          }
+        },
+        "sonnet@medium": {
+          "accuracy": 0.978968253968254,
+          "gapBounds": [
+            0.040575396825396834,
+            0.04335317460317461
+          ],
+          "vsBaseline": {
+            "point": 0.04196428571428572,
+            "lo": 0.029942705870472396,
+            "hi": 0.05398586555809904,
+            "n": 180,
+            "clusters": 51,
+            "p": 5.760108168217926e-9
+          }
+        },
+        "sonnet@high": {
+          "accuracy": 0.9795634920634921,
+          "gapBounds": [
+            0.04117063492063493,
+            0.0439484126984127
+          ],
+          "vsBaseline": {
+            "point": 0.04255952380952381,
+            "lo": 0.029710722096082023,
+            "hi": 0.055408325522965596,
+            "n": 180,
+            "clusters": 51,
+            "p": 2.095102913379776e-8
+          }
+        },
+        "sol@low": {
+          "accuracy": 0.9795634920634921,
+          "gapBounds": [
+            0.04255952380952381,
+            0.04255952380952381
+          ],
+          "vsBaseline": {
+            "point": 0.04255952380952381,
+            "lo": 0.031189114571038665,
+            "hi": 0.05392993304800896,
+            "n": 180,
+            "clusters": 51,
+            "p": 9.314229387769046e-10
+          }
+        },
+        "sol@medium": {
+          "accuracy": 0.978968253968254,
+          "gapBounds": [
+            0.04196428571428572,
+            0.04196428571428572
+          ],
+          "vsBaseline": {
+            "point": 0.04196428571428571,
+            "lo": 0.03022651609361881,
+            "hi": 0.05370205533495261,
+            "n": 180,
+            "clusters": 51,
+            "p": 3.1284297374867265e-9
+          }
+        },
+        "dsflash@low": {
+          "accuracy": 0.9621031746031747,
+          "gapBounds": [
+            0.025099206349206347,
+            0.025099206349206347
+          ],
+          "vsBaseline": {
+            "point": 0.025099206349206347,
+            "lo": 0.012634443414799726,
+            "hi": 0.03756396928361297,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.00018142174486746043
+          }
+        },
+        "sol@high": {
+          "accuracy": 0.9817460317460318,
+          "gapBounds": [
+            0.04474206349206349,
+            0.04474206349206349
+          ],
+          "vsBaseline": {
+            "point": 0.044742063492063486,
+            "lo": 0.03283183625100654,
+            "hi": 0.05665229073312043,
+            "n": 180,
+            "clusters": 51,
+            "p": 8.444887011904711e-10
+          }
+        },
+        "dsflash@high": {
+          "accuracy": 0.9641865079365081,
+          "gapBounds": [
+            0.025099206349206347,
+            0.029265873015873013
+          ],
+          "vsBaseline": {
+            "point": 0.02718253968253968,
+            "lo": 0.012701845830759343,
+            "hi": 0.04166323353432001,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.0004317733608003582
+          }
+        },
+        "dsflash-cf@low": {
+          "accuracy": 0.9656746031746033,
+          "gapBounds": [
+            0.027281746031746025,
+            0.030059523809523814
+          ],
+          "vsBaseline": {
+            "point": 0.02867063492063492,
+            "lo": 0.015700064111736998,
+            "hi": 0.04164120572953284,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.00004977733688193986
+          }
+        },
+        "dsflash-cf@high": {
+          "accuracy": 0.9635912698412699,
+          "gapBounds": [
+            0.024503968253968247,
+            0.028670634920634926
+          ],
+          "vsBaseline": {
+            "point": 0.026587301587301587,
+            "lo": 0.014197115207590963,
+            "hi": 0.03897748796701221,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.0000764840213538509
+          }
+        }
+      }
+    },
+    {
+      "name": "marketplace vendors scored",
+      "labelled": 1430,
+      "unlabelled": 10,
+      "droppedByRule": 0,
+      "arms": {
+        "luna@prod": {
+          "accuracy": 0.9468253968253969,
+          "gapBounds": null,
+          "vsBaseline": null
+        },
+        "sonnet@low": {
+          "accuracy": 0.9880952380952381,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.04126984126984127,
+            "lo": 0.028474935966104103,
+            "hi": 0.05406474657357843,
+            "n": 180,
+            "clusters": 51,
+            "p": 3.926673319831764e-8
+          }
+        },
+        "sonnet@medium": {
+          "accuracy": 0.9867063492063493,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.039880952380952385,
+            "lo": 0.02610036970864347,
+            "hi": 0.0536615350532613,
+            "n": 180,
+            "clusters": 51,
+            "p": 4.2712917447396137e-7
+          }
+        },
+        "sonnet@high": {
+          "accuracy": 0.9873015873015873,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.04047619047619048,
+            "lo": 0.025911952868168456,
+            "hi": 0.0550404280842125,
+            "n": 180,
+            "clusters": 51,
+            "p": 9.69101241699022e-7
+          }
+        },
+        "sol@low": {
+          "accuracy": 0.9921626984126984,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.04533730158730158,
+            "lo": 0.03340895022227465,
+            "hi": 0.05726565295232851,
+            "n": 180,
+            "clusters": 51,
+            "p": 6.143805464375873e-10
+          }
+        },
+        "sol@medium": {
+          "accuracy": 0.9922619047619048,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.045436507936507935,
+            "lo": 0.03221501063059516,
+            "hi": 0.05865800524242071,
+            "n": 180,
+            "clusters": 51,
+            "p": 8.525444128437698e-9
+          }
+        },
+        "dsflash@low": {
+          "accuracy": 0.9726190476190477,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.025793650793650792,
+            "lo": 0.012371347388122757,
+            "hi": 0.039215954199178824,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.0003262874113305614
+          }
+        },
+        "sol@high": {
+          "accuracy": 0.9950396825396826,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.0482142857142857,
+            "lo": 0.03490132234481722,
+            "hi": 0.06152724908375418,
+            "n": 180,
+            "clusters": 51,
+            "p": 2.236357321550031e-9
+          }
+        },
+        "dsflash@high": {
+          "accuracy": 0.9740079365079366,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.02718253968253968,
+            "lo": 0.011572133809824841,
+            "hi": 0.04279294555525452,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.0009954742074846923
+          }
+        },
+        "dsflash-cf@low": {
+          "accuracy": 0.9761904761904763,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.029365079365079365,
+            "lo": 0.014563067687814584,
+            "hi": 0.04416709104234415,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.00021966831245978646
+          }
+        },
+        "dsflash-cf@high": {
+          "accuracy": 0.9734126984126985,
+          "gapBounds": null,
+          "vsBaseline": {
+            "point": 0.026587301587301587,
+            "lo": 0.012295040120712749,
+            "hi": 0.04087956305389043,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.0004798127163891941
+          }
+        }
+      }
+    },
+    {
+      "name": "rules before any change",
+      "labelled": 1378,
+      "unlabelled": 62,
+      "droppedByRule": 52,
+      "arms": {
+        "luna@prod": {
+          "accuracy": 0.9192791005291009,
+          "gapBounds": null,
+          "vsBaseline": null
+        },
+        "sonnet@low": {
+          "accuracy": 0.9558531746031749,
+          "gapBounds": [
+            0.023908730158730154,
+            0.04613095238095239
+          ],
+          "vsBaseline": {
+            "point": 0.036574074074074085,
+            "lo": 0.02294610973514636,
+            "hi": 0.05020203841300181,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.0000019052979502998113
+          }
+        },
+        "sonnet@medium": {
+          "accuracy": 0.9530753968253971,
+          "gapBounds": [
+            0.02251984126984127,
+            0.04196428571428572
+          ],
+          "vsBaseline": {
+            "point": 0.0337962962962963,
+            "lo": 0.01880291161489866,
+            "hi": 0.04878968097769395,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.00003714527947162871
+          }
+        },
+        "sonnet@high": {
+          "accuracy": 0.9528439153439157,
+          "gapBounds": [
+            0.023015873015873014,
+            0.04126984126984127
+          ],
+          "vsBaseline": {
+            "point": 0.033564814814814825,
+            "lo": 0.019400701906499368,
+            "hi": 0.04772892772313028,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.000016948744267608618
+          }
+        },
+        "sol@low": {
+          "accuracy": 0.9644510582010584,
+          "gapBounds": [
+            0.021626984126984123,
+            0.06488095238095239
+          ],
+          "vsBaseline": {
+            "point": 0.04517195767195768,
+            "lo": 0.03281333371557331,
+            "hi": 0.057530581628342056,
+            "n": 180,
+            "clusters": 51,
+            "p": 1.755927403479518e-9
+          }
+        },
+        "sol@medium": {
+          "accuracy": 0.9616732804232806,
+          "gapBounds": [
+            0.018948412698412697,
+            0.06220238095238095
+          ],
+          "vsBaseline": {
+            "point": 0.0423941798941799,
+            "lo": 0.03034986128557295,
+            "hi": 0.054438498502786856,
+            "n": 180,
+            "clusters": 51,
+            "p": 4.666546704612529e-9
+          }
+        },
+        "dsflash@low": {
+          "accuracy": 0.9339947089947093,
+          "gapBounds": [
+            0.0020833333333333333,
+            0.025892857142857138
+          ],
+          "vsBaseline": {
+            "point": 0.014715608465608465,
+            "lo": 0.0018113732796795432,
+            "hi": 0.027619843651537385,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.02624533953049979
+          }
+        },
+        "sol@high": {
+          "accuracy": 0.9653439153439155,
+          "gapBounds": [
+            0.02242063492063492,
+            0.06567460317460318
+          ],
+          "vsBaseline": {
+            "point": 0.04606481481481482,
+            "lo": 0.03385693588106407,
+            "hi": 0.05827269374856558,
+            "n": 180,
+            "clusters": 51,
+            "p": 7.484852737604797e-10
+          }
+        },
+        "dsflash@high": {
+          "accuracy": 0.9410383597883599,
+          "gapBounds": [
+            0.0004960317460317455,
+            0.04136904761904762
+          ],
+          "vsBaseline": {
+            "point": 0.02175925925925926,
+            "lo": 0.007188272917655341,
+            "hi": 0.036330245600863176,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.004208271433296273
+          }
+        },
+        "dsflash-cf@low": {
+          "accuracy": 0.938458994708995,
+          "gapBounds": [
+            0.0007936507936507939,
+            0.03571428571428571
+          ],
+          "vsBaseline": {
+            "point": 0.019179894179894182,
+            "lo": 0.00361096699697621,
+            "hi": 0.034748821362812155,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.016782545857591646
+          }
+        },
+        "dsflash-cf@high": {
+          "accuracy": 0.9392526455026459,
+          "gapBounds": [
+            0.0028769841269841267,
+            0.03640873015873016
+          ],
+          "vsBaseline": {
+            "point": 0.019973544973544973,
+            "lo": 0.005933255213922694,
+            "hi": 0.034013834733167256,
+            "n": 180,
+            "clusters": 51,
+            "p": 0.006210173532172458
+          }
+        }
+      }
+    }
+  ],
+  "bill-labelling": {
+    "bills": 180,
+    "fieldsPerBill": 8,
+    "fieldsExtracted": 1440,
+    "unanimous": 1281,
+    "disputed": 159,
+    "textSettled": 68,
+    "judgeLabelled": 145,
+    "unlabelled": 10,
+    "ambiguous": 4,
+    "judgeAgreed": 149,
+    "judgeUsable": 157,
+    "quotesVoided": 3,
+    "auditShare": 0.1,
+    "auditFields": 120,
+    "auditOverturned": 0,
+    "headToHead": {
+      "anthropicJudge": {
+        "sonnet": 5,
+        "sol": 18,
+        "neither": 0
+      },
+      "openaiJudge": {
+        "sonnet": 3,
+        "sol": 20,
+        "neither": 0
+      }
+    }
+  },
+  "bill-vendors": {
+    "luna@prod": {
+      "bank": 53,
+      "folder": 100,
+      "bills": 180
+    },
+    "sonnet@low": {
+      "bank": 0,
+      "folder": 142,
+      "bills": 180
+    },
+    "sonnet@medium": {
+      "bank": 0,
+      "folder": 142,
+      "bills": 180
+    },
+    "sonnet@high": {
+      "bank": 0,
+      "folder": 142,
+      "bills": 180
+    },
+    "sol@low": {
+      "bank": 1,
+      "folder": 139,
+      "bills": 180
+    },
+    "sol@medium": {
+      "bank": 2,
+      "folder": 138,
+      "bills": 180
+    },
+    "dsflash@low": {
+      "bank": 19,
+      "folder": 130,
+      "bills": 180
+    },
+    "sol@high": {
+      "bank": 1,
+      "folder": 138,
+      "bills": 180
+    },
+    "dsflash@high": {
+      "bank": 14,
+      "folder": 132,
+      "bills": 180
+    },
+    "dsflash-cf@low": {
+      "bank": 12,
+      "folder": 135,
+      "bills": 180
+    },
+    "dsflash-cf@high": {
+      "bank": 6,
+      "folder": 140,
+      "bills": 180
+    }
+  }
+}

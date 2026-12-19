@@ -1,0 +1,170 @@
+{
+  "pricesRead": "2026-12-14",
+  "priceUnit": "USD per 1M tokens",
+  "reasoningHeadroom": {
+    "note": "Output tokens a reasoning arm gets on top of the cap production sets for its visible answer, clamped to the provider's maximum.",
+    "none": 0,
+    "low": 16000,
+    "medium": 32000,
+    "high": 64000
+  },
+  "models": {
+    "luna": {
+      "name": "GPT-6 Luna",
+      "provider": "OpenAI",
+      "apiModel": "gpt-6-luna",
+      "role": "Production baseline",
+      "pdfInput": "native",
+      "maxOutput": 128000,
+      "efforts": [
+        "prod"
+      ],
+      "price": {
+        "input": 0.1,
+        "cachedInput": 0.01,
+        "output": 0.5
+      },
+      "notes": "The configuration customers get today: production's prompts, token caps and sampling settings, no reasoning effort."
+    },
+    "sol": {
+      "name": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "apiModel": "gpt-6.2-sol",
+      "role": "Challenger",
+      "pdfInput": "native",
+      "maxOutput": 128000,
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "price": {
+        "input": 2,
+        "cachedInput": 0.1,
+        "output": 10
+      },
+      "notes": "Effort sent as reasoning_effort. Runs at the provider's default temperature, the only one a reasoning model accepts."
+    },
+    "sonnet": {
+      "name": "Claude Sonnet 5.5",
+      "provider": "Anthropic",
+      "apiModel": "claude-sonnet-5-5",
+      "role": "Challenger",
+      "pdfInput": "native",
+      "maxOutput": 128000,
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "price": {
+        "input": 2,
+        "cachedInput": 0.1,
+        "output": 10
+      },
+      "notes": "Adaptive thinking with the effort setting. Requests are translated from the OpenAI shape to the Messages API."
+    },
+    "dsflash": {
+      "name": "DeepSeek V4.1 Flash",
+      "provider": "DeepSeek",
+      "apiModel": "deepseek-flash",
+      "role": "Challenger",
+      "pdfInput": "rasterized",
+      "maxOutput": 384000,
+      "efforts": [
+        "low",
+        "high"
+      ],
+      "price": {
+        "input": 0.15,
+        "cachedInput": 0.003,
+        "output": 0.6
+      },
+      "pricePeak": {
+        "input": 0.3,
+        "cachedInput": 0.006,
+        "output": 1.2
+      },
+      "peakWindows": "01:00-04:00 and 06:00-10:00 UTC, Monday to Friday. Each call is priced at the time it ran; public holidays are not treated as off-peak, which can only overstate cost.",
+      "notes": "Served by DeepSeek's own API. Reads no PDFs, so its arms receive each page as a 150 dpi image, as production would have to send them. A requested medium effort maps to high, so there is no medium arm. The account ran out of balance partway through the statement task, so some of these arms' statement failures are billing errors, not answers."
+    },
+    "dsflash-cf": {
+      "name": "DeepSeek V4.1 Flash",
+      "provider": "Cloudflare Workers AI",
+      "apiModel": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+      "weights": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "role": "Challenger, second provider",
+      "sameWeightsAs": "dsflash",
+      "pdfInput": "rasterized",
+      "maxOutput": 384000,
+      "efforts": [
+        "low",
+        "high"
+      ],
+      "price": {
+        "input": 0.3,
+        "cachedInput": 0.006,
+        "output": 1.2
+      },
+      "priceSource": "Workers AI model catalog, read 2026-12-14. A flat price, billed to the Cloudflare account.",
+      "notes": "The same weights as dsflash, served by Cloudflare Workers AI instead of DeepSeek's API. Pages are sent as 150 dpi images, as for dsflash. Comparing the two on the same task checks whether the provider changes the answers."
+    }
+  },
+  "arms": [
+    {
+      "id": "luna@prod",
+      "model": "luna",
+      "effort": "none"
+    },
+    {
+      "id": "sol@low",
+      "model": "sol",
+      "effort": "low"
+    },
+    {
+      "id": "sol@medium",
+      "model": "sol",
+      "effort": "medium"
+    },
+    {
+      "id": "sol@high",
+      "model": "sol",
+      "effort": "high"
+    },
+    {
+      "id": "sonnet@low",
+      "model": "sonnet",
+      "effort": "low"
+    },
+    {
+      "id": "sonnet@medium",
+      "model": "sonnet",
+      "effort": "medium"
+    },
+    {
+      "id": "sonnet@high",
+      "model": "sonnet",
+      "effort": "high"
+    },
+    {
+      "id": "dsflash@low",
+      "model": "dsflash",
+      "effort": "low"
+    },
+    {
+      "id": "dsflash@high",
+      "model": "dsflash",
+      "effort": "high"
+    },
+    {
+      "id": "dsflash-cf@low",
+      "model": "dsflash-cf",
+      "effort": "low"
+    },
+    {
+      "id": "dsflash-cf@high",
+      "model": "dsflash-cf",
+      "effort": "high"
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "id": "CYE-001",
+  "slug": "001-pipeline-models",
+  "title": "Same pipeline, different model",
+  "subtitle": "Ten reasoning arms against production on bank statements, bank-line coding and bills",
+  "authors": "Cynco Research",
+  "status": "final",
+  "version": "1.1.0",
+  "released": "2026-12-15",
+  "license": {
+    "id": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "scope": "The published aggregates: results, study metadata, model cards, schema and figures. The underlying documents are private and are not licensed."
+  },
+  "results": {
+    "final": "data/results.final.json"
+  },
+  "baseline": "luna@prod",
+  "progressNote": "All three runs are complete.",
+  "method": {
+    "confidence": 0.95,
+    "maxAttempts": 4,
+    "scanDpi": 150,
+    "bootstrapDraws": 2000,
+    "holmFamily": "per task: every challenger against production on the headline measure"
+  },
+  "observations": [
+    {
+      "id": "luna-output-cap",
+      "task": "bank-scan",
+      "kind": "Harness observation",
+      "title": "Production can loop until its output cap",
+      "outputCapTokens": 12288,
+      "text": "Production's model fell into a repetition loop on one of the 107 statements: it wrote the same line again and again until its output cap of {outputCapTokens} tokens, and the read failed. Every other arm read that statement exactly, though the reasoning arms also had more output room, so that is not a control for the cap."
+    },
+    {
+      "id": "bill-verifier",
+      "task": "bill-read",
+      "kind": "Property of the verifier",
+      "resultsField": "extra.verifiedShare",
+      "title": "Verified share measures the verifier, not the model",
+      "text": "The production bill verifier marks a bill verified only when it can match the draft against labelled text of the form \"Supplier: X\". Real supplier bills seldom print their fields that way, so it cannot mark them verified with any model. Verified share is a property of the verifier and is not compared across arms."
+    },
+    {
+      "id": "shared-breaker",
+      "kind": "Infrastructure fault",
+      "title": "A circuit breaker shared across arms",
+      "text": "The app keeps one circuit breaker per provider path, and every arm reached the app through it. During a burst of network faults it tripped and failed the next 30 seconds of every arm's statements without making a call: 93 statement runs failed this way in one rerun. The bench neutralises the breaker and voids any run that hit a network or provider fault, then reruns it, so none of those failures is scored. In production the same breaker answers an outage with a message telling the user to export the statement again, not that the service is briefly unavailable."
+    },
+    {
+      "id": "bank-as-vendor",
+      "task": "bill-read",
+      "kind": "Product finding",
+      "title": "Production names the bank as the supplier",
+      "text": "Filed bills often carry the bank's transfer slip, which prints the bank's name as well as the payee's. Production's model named the bank as the vendor on {lunaBank} of {bills} bills; GPT-6.2 Sol did on at most {solBank} and Claude Sonnet 5.5 on {sonnetBank}. Against the firm's own filing folder for each bill, a vendor label no model saw, production's vendor matched on {lunaFolder} bills, Sol's on up to {solFolder} and Sonnet's on {sonnetFolder}. A match means one normalised name contains the other, a loose test, so these counts are approximate.",
+      "facts": "bill-vendors"
+    }
+  ],
+  "tasks": {
+    "bank-scan": {
+      "title": "Statement transcription",
+      "short": "Statements",
+      "metric": "Row accuracy",
+      "metricNote": "share of reference rows returned with the right date, signed amount and running balance",
+      "exact": "Statement exactly right",
+      "cluster": "bank account",
+      "clusterPlural": "bank accounts",
+      "caseNoun": "statement",
+      "caseNounPlural": "statements",
+      "note": "The DeepSeek API account ran out of balance partway through, so its two arms cover 27 statements and are paired with production on them; billing errors were not recorded as answers. The same weights served by Cloudflare Workers AI cover all 107."
+    },
+    "bank-classify": {
+      "title": "Bank-line coding",
+      "short": "Coding",
+      "metric": "Line accuracy",
+      "metricNote": "share of bank lines coded to the account the firm's ledger holds",
+      "exact": "All 25 lines right",
+      "cluster": "chunk",
+      "clusterPlural": "chunks",
+      "caseNoun": "chunk of 25 lines",
+      "caseNounPlural": "chunks"
+    },
+    "bill-read": {
+      "title": "Bill reading",
+      "short": "Bills",
+      "metric": "Field accuracy",
+      "metricNote": "share of a bill's labelled fields read right, averaged over bills",
+      "exact": "Every field right",
+      "cluster": "vendor",
+      "clusterPlural": "vendors",
+      "caseNoun": "purchase document",
+      "caseNounPlural": "purchase documents",
+      "labelling": {
+        "judges": [
+          "Claude Opus 5.5 at high effort",
+          "GPT-6.3 Astra at medium effort"
+        ]
+      }
+    }
+  },
+  "datasets": {
+    "bank-scan": {
+      "documents": 107,
+      "accounts": 16
+    },
+    "bank-classify": {
+      "lines": 350
+    },
+    "bill-read": {
+      "documents": 180,
+      "vendors": 51
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-15",
+      "status": "final",
+      "note": "Final release. Bill accuracy is published: disputed bill fields were labelled by two blind model judges from families that are not arms, cross-checked against deterministic text rules and the bills' text layer, with a 10% audit of the unanimous fields. No bill label was decided by a person. Marketplace purchases, where the bill prints the seller and the firm files the marketplace, are left unscored on vendor. Adds the bank-as-vendor finding. Statement and coding results are unchanged from 0.2.0."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-15",
+      "status": "preliminary",
+      "note": "Statement results released: the rerun completed on all 107 statements for every arm except the DeepSeek API arms (27). Production's truncation and the shared circuit breaker are now described with their measured effect. Bank-line results are unchanged except DeepSeek on Workers AI at low effort, whose one outage-voided chunk was rerun. Bill accuracy still awaits adjudication."
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "status": "preliminary",
+      "note": "Interim release taken while the run was in progress. Adds DeepSeek V4.1 Flash served by Cloudflare Workers AI as a second provider. Statement results are held pending review. Bill accuracy awaits blind adjudication; only cost and latency are reported for bills."
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-15",
+      "status": "final",
+      "note": "Statistics and error analysis. Intervals are now cluster-robust t intervals with the bootstrap kept beside them, and paired tests are Holm-adjusted within each task; the statement improvement no longer clears the adjusted threshold, and the DeepSeek API's statement interval now crosses zero. Adds what errors cost (ringgit misstated, reads that pass the balance check while wrong, row error kinds), the coding confidence curve and calibration, bill error kinds, breakdowns by layout, length and category, and bill scores under every scoring rule added after outputs were seen. Labelling counts are now generated from the label files: the blind audit was 120 fields, not 124. Adds a decision log. Bill scores under each rule set now carry the range any labelling of the dropped fields allows. The vendor-folder match counts are now generated by a stated rule: 100, 139 and 142, not the earlier hand counts of about 108, 150 and 153. Production's one truncated statement is now described as a repetition loop, not a statement too long for the cap. The bill-number finding now traces most of Sonnet's extra numbers to payment lines on transfer slips. Bill numbers on transfer slips now follow Cynco's definition: the reference on the payment line counts as right, as does a blank. Under it Claude Sonnet 5.5 is level with GPT-6.2 Sol on bills and every DeepSeek arm's interval clears zero; the judges' stricter definition is scored in the appendix, and the abstract says the bill result rests on the choice."
+    }
+  ],
+  "analysis": "data/analysis.final.json",
+  "decisions": [
+    {
+      "version": "1.0.0",
+      "decision": "Score a blank subtotal as the total and a blank due date as the issue date.",
+      "why": "A bill with no subtotal line or no due date is read either way by different arms; both are the same answer.",
+      "seenOutputs": true
+    },
+    {
+      "version": "1.0.0",
+      "decision": "Score a tax of 0.00 as the same answer as a blank tax.",
+      "why": "The judges' labels used one form and no arm could match both.",
+      "seenOutputs": true
+    },
+    {
+      "version": "1.0.0",
+      "decision": "Leave the vendor of four marketplace purchases unscored.",
+      "why": "The bill prints the seller while the firm files it under the marketplace; both are defensible vendors.",
+      "seenOutputs": true
+    },
+    {
+      "version": "1.0.0",
+      "decision": "Average bill accuracy per bill rather than over all fields.",
+      "why": "Gives bills the same clustered intervals and paired differences as the other tasks.",
+      "seenOutputs": true
+    },
+    {
+      "version": "1.0.0",
+      "decision": "Label disputed bill fields with two blind model judges instead of a person.",
+      "why": "A person did not label the 159 disputed fields for this release. The judges are from families that are not arms, and both must agree.",
+      "seenOutputs": true
+    },
+    {
+      "version": "1.0.0",
+      "decision": "Rerun bank-line coding after fixing the chart of accounts the harness sent, and exclude the first results.",
+      "why": "The harness first built the chart of accounts wrongly, so those answers measured the harness. They are kept apart and not reported.",
+      "seenOutputs": true
+    },
+    {
+      "version": "1.0.0",
+      "decision": "Drop and rerun statement reads that failed with no model call while the shared circuit breaker was open.",
+      "why": "The arms shared one breaker in the harness, so one arm's provider errors blocked the others; those failures measured another arm.",
+      "seenOutputs": true
+    },
+    {
+      "version": "1.0.0",
+      "decision": "Drop and rerun case runs that failed on a provider outage (no response, 401 to 403, 429, or 5xx).",
+      "why": "An outage is the provider's state, not the model's answer. Each is still counted as a provider fault.",
+      "seenOutputs": true
+    },
+    {
+      "version": "1.0.0",
+      "decision": "Void a judge's answer whose quote the bill's text layer does not contain.",
+      "why": "A judge must quote what the bill prints. An answer whose quote cannot be found is treated as no answer.",
+      "seenOutputs": true
+    },
+    {
+      "version": "1.0.0",
+      "decision": "Tell the judges the vendor is the supplier, never a bank or marketplace that carried the payment, and the bill number is the document's own number, not a payment reference.",
+      "why": "Written after arms disagreed on transfer slips. It decides the bank-as-vendor result and the bill numbers read off payment lines.",
+      "seenOutputs": true
+    },
+    {
+      "version": "1.0.0",
+      "decision": "Never settle a field to blank from the text layer.",
+      "why": "Checked against unanimous arms, a blank settled from text disagreed on about 1 field in 14.",
+      "seenOutputs": true
+    },
+    {
+      "version": "1.1.0",
+      "decision": "Report cluster-robust t intervals instead of the cluster bootstrap, and Holm-adjust the paired tests.",
+      "why": "With 14 to 51 clusters the percentile bootstrap undercovers. The bootstrap is still published beside each interval.",
+      "seenOutputs": true
+    },
+    {
+      "version": "1.1.0",
+      "decision": "Count the blind audit as the 120 unanimous fields sent to the judges unmarked.",
+      "why": "1.0.0 stated 124 by counting four fields judged as disputed that became unanimous when the tax rule changed.",
+      "seenOutputs": true
+    },
+    {
+      "version": "1.1.0",
+      "decision": "Bound each dropped scoring rule's effect on the gap to production over the fields it decides.",
+      "why": "Recomputing without a rule leaves those fields unlabelled, which hides the very effect being checked.",
+      "seenOutputs": true
+    },
+    {
+      "version": "1.1.0",
+      "decision": "On a bank transfer slip, count the reference on the payment line as a right bill number, as well as a blank. The judges' definition, the document's own number only, is scored alongside it in the appendix.",
+      "why": "A slip has no number of its own, and the payer's reference, usually the invoice being paid, is what Cynco keeps. Cynco's product owner made this call after seeing that it decides the Sonnet and Sol comparison and whether the DeepSeek arms clear production.",
+      "seenOutputs": true
+    }
+  ]
+}

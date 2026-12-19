@@ -1,0 +1,23 @@
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/studies/*/results.json
+  Access-Control-Allow-Origin: *
+
+/studies/*/study.json
+  Access-Control-Allow-Origin: *
+
+/studies/*/arms.json
+  Access-Control-Allow-Origin: *
+
+/schema/*
+  Access-Control-Allow-Origin: *
+
+/studies.json
+  Access-Control-Allow-Origin: *
+
+/studies/*/results.csv
+  Access-Control-Allow-Origin: *
+
+/studies/*/croissant.json
+  Access-Control-Allow-Origin: *

@@ -1,0 +1,573 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://evals.cynco.io/schema/analysis.v1.schema.json",
+ "title": "Cynco model bench error analysis, v1",
+ "description": "The output of the bench's analysis.ts: what each arm's errors cost, what kind they are and where they fall, the bill scores under every scoring rule added after outputs were seen, and the counts behind the bill labels. Arm keys are model@effort.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "bank-scan",
+  "bank-classify",
+  "bill-read",
+  "bill-rules",
+  "bill-labelling",
+  "bill-vendors"
+ ],
+ "$defs": {
+  "interval": {
+   "type": "object",
+   "required": [
+    "point",
+    "lo",
+    "hi",
+    "n"
+   ],
+   "properties": {
+    "point": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "lo": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "hi": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "n": {
+     "type": "integer"
+    },
+    "clusters": {
+     "type": "integer"
+    },
+    "p": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   "additionalProperties": false
+  },
+  "counts": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "n",
+     "exact"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "n": {
+      "type": "integer"
+     },
+     "exact": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "statementArm": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "statements",
+    "accounts",
+    "failedReads",
+    "withMoneyError",
+    "withMoneyErrorUpper",
+    "misstatedShareOfTurnover",
+    "medianMisstatedWhenWrong",
+    "wrongReads",
+    "silentWrongReads",
+    "silentFlagged",
+    "rowErrors",
+    "byLayout",
+    "byPages"
+   ],
+   "properties": {
+    "statements": {
+     "type": "integer",
+     "description": "Statements this arm ran."
+    },
+    "accounts": {
+     "type": "integer",
+     "description": "Accounts among the statements it read."
+    },
+    "failedReads": {
+     "type": "integer",
+     "description": "Statements where nothing usable came back."
+    },
+    "withMoneyError": {
+     "$ref": "#/$defs/interval",
+     "description": "Share of read statements with at least one row on the wrong date or for the wrong amount, with a cluster-robust t interval over accounts."
+    },
+    "withMoneyErrorUpper": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "When no read statement had a money error: the exact 95% upper bound on the rate, treating accounts as the independent unit."
+    },
+    "misstatedShareOfTurnover": {
+     "type": "number",
+     "description": "Per statement, the larger of the reference money the read missed and the money it read that the reference lacks (so a misread row counts once), summed and divided by the reference turnover (sum of absolute amounts), read statements only."
+    },
+    "medianMisstatedWhenWrong": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Median ringgit misstated on a statement with any money error."
+    },
+    "wrongReads": {
+     "type": "integer",
+     "description": "Read statements not exactly right."
+    },
+    "silentWrongReads": {
+     "type": "integer",
+     "description": "Of those, reads whose opening balance plus rows still gives the closing balance, so the arithmetic check cannot catch them."
+    },
+    "silentFlagged": {
+     "type": "integer",
+     "description": "Of the wrong reads that still balance, those the pipeline itself marked incomplete; the rest carry only the review notice every scanned read gets."
+    },
+    "rowErrors": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "sign",
+      "amount",
+      "date",
+      "balance",
+      "dropped",
+      "extra"
+     ],
+     "properties": {
+      "sign": {
+       "type": "integer"
+      },
+      "amount": {
+       "type": "integer"
+      },
+      "date": {
+       "type": "integer"
+      },
+      "balance": {
+       "type": "integer"
+      },
+      "dropped": {
+       "type": "integer"
+      },
+      "extra": {
+       "type": "integer"
+      }
+     },
+     "description": "Mismatched rows by most specific explanation: sign flipped, amount, date or running balance misread, a reference row missing, an extra row."
+    },
+    "byLayout": {
+     "$ref": "#/$defs/counts"
+    },
+    "byPages": {
+     "$ref": "#/$defs/counts"
+    }
+   }
+  },
+  "codingArm": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "lines",
+    "answered",
+    "calibrationError",
+    "meanConfidence",
+    "accuracyWhenCoded",
+    "confidenceCurve",
+    "wrongCodes",
+    "crossStatement",
+    "crossStatementShare"
+   ],
+   "properties": {
+    "lines": {
+     "type": "integer"
+    },
+    "answered": {
+     "type": "number",
+     "description": "Share of lines given a code."
+    },
+    "calibrationError": {
+     "type": "number",
+     "description": "Expected calibration error of the stated confidence on coded lines, ten equal-width bins."
+    },
+    "meanConfidence": {
+     "type": "number"
+    },
+    "accuracyWhenCoded": {
+     "type": "number"
+    },
+    "confidenceCurve": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "threshold",
+       "autoAccepted",
+       "accuracyWhenAccepted",
+       "wrongAccepted"
+      ],
+      "properties": {
+       "threshold": {
+        "type": "number"
+       },
+       "autoAccepted": {
+        "type": "number",
+        "description": "Share of all lines coded at or above the threshold."
+       },
+       "accuracyWhenAccepted": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "wrongAccepted": {
+        "type": "number",
+        "description": "Share of all lines accepted at the threshold and wrong."
+       }
+      }
+     }
+    },
+    "wrongCodes": {
+     "type": "integer"
+    },
+    "crossStatement": {
+     "type": "integer",
+     "description": "Wrong codes that move a line between the balance sheet and profit and loss."
+    },
+    "crossStatementShare": {
+     "$ref": "#/$defs/interval"
+    }
+   }
+  },
+  "billArm": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "bills",
+    "failed",
+    "errors",
+    "byCategory",
+    "inventedBillNumbers",
+    "paymentLineGain",
+    "paymentLineOnBankDocs"
+   ],
+   "properties": {
+    "bills": {
+     "type": "integer"
+    },
+    "failed": {
+     "type": "integer"
+    },
+    "errors": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "wrong value",
+       "missed",
+       "invented"
+      ],
+      "properties": {
+       "wrong value": {
+        "type": "integer"
+       },
+       "missed": {
+        "type": "integer",
+        "description": "Blank where the label has a value."
+       },
+       "invented": {
+        "type": "integer",
+        "description": "A value where the label is blank."
+       }
+      }
+     }
+    },
+    "byCategory": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "fields",
+       "right"
+      ],
+      "properties": {
+       "fields": {
+        "type": "integer"
+       },
+       "right": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "inventedBillNumbers": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "receipt line",
+      "payment line",
+      "order or reference line",
+      "other line",
+      "not in text"
+     ],
+     "description": "Bill numbers returned where the label is blank, by the text-layer line that prints the value, named by its label in this order: a receipt line, a payment or transaction line, an order or reference line, another line, or not in the text layer.",
+     "properties": {
+      "receipt line": {
+       "type": "integer"
+      },
+      "payment line": {
+       "type": "integer"
+      },
+      "order or reference line": {
+       "type": "integer"
+      },
+      "other line": {
+       "type": "integer"
+      },
+      "not in text": {
+       "type": "integer"
+      }
+     }
+    },
+    "paymentLineGain": {
+     "type": "number",
+     "description": "Gain in mean per-bill field accuracy if a bill number read off a payment line, where the label is blank, were scored right."
+    },
+    "paymentLineOnBankDocs": {
+     "type": "integer",
+     "description": "Of the bill numbers read off a payment line where the label is blank, those on a document whose text layer names a bank."
+    }
+   }
+  }
+ },
+ "properties": {
+  "bank-scan": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/statementArm"
+   }
+  },
+  "bank-classify": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/codingArm"
+   }
+  },
+  "bill-read": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/billArm"
+   }
+  },
+  "bill-rules": {
+   "type": "array",
+   "minItems": 1,
+   "description": "Bill scores under each scoring rule set. Labels are re-derived from the raw judge answers under each set; a field that splits only under a stricter rule has no judge answer and is unlabelled.",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "labelled",
+     "unlabelled",
+     "arms",
+     "droppedByRule"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "labelled": {
+      "type": "integer"
+     },
+     "unlabelled": {
+      "type": "integer"
+     },
+     "arms": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "accuracy",
+        "vsBaseline",
+        "gapBounds"
+       ],
+       "properties": {
+        "accuracy": {
+         "type": "number"
+        },
+        "vsBaseline": {
+         "anyOf": [
+          {
+           "$ref": "#/$defs/interval"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "gapBounds": {
+         "anyOf": [
+          {
+           "type": "array",
+           "minItems": 2,
+           "maxItems": 2,
+           "items": {
+            "type": "number"
+           }
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "description": "The mean paired difference from production with every dropped field labelled with production's answer, then with this arm's: the range any label for those fields could give."
+        }
+       }
+      }
+     },
+     "droppedByRule": {
+      "type": "integer",
+      "description": "Fields the published rules label that this rule set leaves unlabelled: the fields the rule decides."
+     }
+    }
+   }
+  },
+  "bill-labelling": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "bills",
+    "fieldsPerBill",
+    "fieldsExtracted",
+    "unanimous",
+    "disputed",
+    "textSettled",
+    "judgeLabelled",
+    "unlabelled",
+    "ambiguous",
+    "judgeAgreed",
+    "judgeUsable",
+    "quotesVoided",
+    "auditShare",
+    "auditFields",
+    "auditOverturned",
+    "headToHead"
+   ],
+   "properties": {
+    "bills": {
+     "type": "integer"
+    },
+    "fieldsPerBill": {
+     "type": "integer"
+    },
+    "fieldsExtracted": {
+     "type": "integer"
+    },
+    "unanimous": {
+     "type": "integer"
+    },
+    "disputed": {
+     "type": "integer"
+    },
+    "textSettled": {
+     "type": "integer"
+    },
+    "judgeLabelled": {
+     "type": "integer"
+    },
+    "unlabelled": {
+     "type": "integer"
+    },
+    "ambiguous": {
+     "type": "integer"
+    },
+    "judgeAgreed": {
+     "type": "integer"
+    },
+    "judgeUsable": {
+     "type": "integer"
+    },
+    "quotesVoided": {
+     "type": "integer"
+    },
+    "auditFields": {
+     "type": "integer"
+    },
+    "auditOverturned": {
+     "type": "integer"
+    },
+    "auditShare": {
+     "type": "number"
+    },
+    "headToHead": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "sonnet",
+       "sol"
+      ],
+      "properties": {
+       "sonnet": {
+        "type": "integer"
+       },
+       "sol": {
+        "type": "integer"
+       },
+       "neither": {
+        "type": "integer"
+       }
+      }
+     }
+    }
+   }
+  },
+  "bill-vendors": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "bank",
+     "folder",
+     "bills"
+    ],
+    "properties": {
+     "bank": {
+      "type": "integer",
+      "description": "Bills where the vendor read is a bank."
+     },
+     "folder": {
+      "type": "integer",
+      "description": "Bills where the vendor read and the firm's filing folder contain one another after normalisation; approximate."
+     },
+     "bills": {
+      "type": "integer"
+     }
+    }
+   }
+  }
+ }
+}

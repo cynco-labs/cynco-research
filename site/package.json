@@ -1,0 +1,12 @@
+{
+  "name": "cynco-evals",
+  "private": true,
+  "type": "module",
+  "description": "Cynco Evals: model evaluation reports, built as a static site with no dependencies.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build/build.mjs",
+    "serve": "node build/serve.mjs",
+    "dev": "node build/build.mjs && node build/serve.mjs"
+  }
+}

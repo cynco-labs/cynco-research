@@ -1,0 +1,272 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://evals.cynco.io/schema/results.v1.schema.json",
+ "title": "Cynco model bench results, v1",
+ "description": "The aggregate output of the bench's report.ts --json. One key per task. Every interval is a 95% cluster-robust t interval (CR1 variance, G - 1 degrees of freedom) over clusters, not cases, clamped to the measure's range; the cluster percentile bootstrap (B = 2000, fixed seed) is kept beside it as boot. A bound is null when there were too few clusters.",
+ "type": "object",
+ "minProperties": 1,
+ "additionalProperties": {
+  "$ref": "#/$defs/task"
+ },
+ "$defs": {
+  "task": {
+   "type": "object",
+   "required": [
+    "summary",
+    "variance"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "summary": {
+     "description": "One entry per arm. The baseline arm comes first.",
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/arm"
+     }
+    },
+    "variance": {
+     "description": "Run-to-run variance from repeated calls with fresh requests, keyed by arm. Empty when the task ran no repeats.",
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/$defs/variance"
+     }
+    }
+   }
+  },
+  "interval": {
+   "type": "object",
+   "required": [
+    "point",
+    "lo",
+    "hi",
+    "n"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "point": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Mean over cases."
+    },
+    "lo": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Lower bound of the 95% cluster-robust t interval."
+    },
+    "hi": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Upper bound of the 95% cluster-robust t interval."
+    },
+    "n": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Cases (or case pairs) the mean is over."
+    },
+    "clusters": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Clusters (accounts, vendors or chunks) the interval is over."
+    },
+    "p": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 1,
+     "description": "Paired differences only: two-sided p-value of the cluster-robust t test for a mean difference of zero."
+    },
+    "pHolm": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 1,
+     "description": "Paired differences only: p, Holm-adjusted across every challenger compared with the baseline on the same task."
+    },
+    "boot": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "lo",
+      "hi"
+     ],
+     "description": "The 95% cluster percentile bootstrap, B = 2000 from a fixed seed, for comparison with the t interval.",
+     "properties": {
+      "lo": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "hi": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "arm": {
+   "type": "object",
+   "required": [
+    "arm",
+    "cases",
+    "failed",
+    "correct",
+    "partial",
+    "partialVsBaseline",
+    "accepted",
+    "acceptedWrong",
+    "costPerCase",
+    "p50s",
+    "p95s",
+    "extra"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "arm": {
+     "type": "string",
+     "pattern": "^[a-z0-9.-]+@[a-z]+$",
+     "description": "model@effort. luna@prod is the production baseline."
+    },
+    "cases": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Cases this arm has scored (repeat 0)."
+    },
+    "failed": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 1,
+     "description": "Share of cases where nothing usable came back."
+    },
+    "correct": {
+     "description": "Share of cases that came out entirely right. Null when the task has no case-level labels (bills).",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/interval"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "partial": {
+     "$ref": "#/$defs/interval",
+     "description": "The task's partial-credit measure in [0, 1]."
+    },
+    "partialVsBaseline": {
+     "description": "Paired difference from the baseline on the cases both ran. Null for the baseline itself.",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/interval"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "accepted": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 1,
+     "description": "Share of cases the app would let through without a person looking."
+    },
+    "acceptedWrong": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 1,
+     "description": "Share of cases that were accepted and not correct."
+    },
+    "costPerCase": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "description": "Mean provider cost per case in USD, every call included."
+    },
+    "p50s": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "description": "Median wall time per case, seconds."
+    },
+    "p95s": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "description": "95th percentile wall time per case, seconds. With fewer than 20 cases this is the maximum."
+    },
+    "extra": {
+     "type": "object",
+     "description": "Task-specific figures. bank-classify: lines, lineAccuracy, coverage, precisionWhenCoded, macroF1. bill-read: verifiedShare, fieldAccuracy, billAllFieldsRight and one accuracy per field.",
+     "additionalProperties": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "variance": {
+   "type": "object",
+   "required": [
+    "cases",
+    "meanSpread",
+    "changed"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "cases": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Cases with two or more repeats."
+    },
+    "meanSpread": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "description": "Mean of (max - min) of the partial score across repeats."
+    },
+    "changed": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 1,
+     "description": "Share of cases whose partial score differed between repeats."
+    }
+   }
+  }
+ }
+}

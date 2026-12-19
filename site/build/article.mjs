@@ -85,7 +85,7 @@ function definitionSentence(task, rules) {
 
 function abstract(m, tasks) {
   const first = m.analysis?.["bank-scan"];
-  return `<div class="summary-text">${tasks.map(t => {
+  return tasks.map(t => {
     const f = factsOf(t);
     if (!t.measurable) return `<p>${esc(t.meta.title)} is ${t.status === "held" ? "on hold" : "awaiting labels"}.</p>`;
     const b = t.baseline;
@@ -95,15 +95,13 @@ function abstract(m, tasks) {
       const record = first?.[b.id];
       const perfect = t.arms.filter(x=>x.exact.point === 1 && x.cases === b.cases);
       const paired = f.suggestive[0]?.delta;
-      return `<div><h3>Which statements needed corrections?</h3>
-<p>${esc(b.name)} matched ${Math.round(b.exact.point*b.cases)} of ${b.cases} statements in full. ${record ? `It returned ${record.wrongReads} with errors and failed to read ${record.failedReads}.` : ""} ${perfect.length ? `${Count(perfect.length)} configurations matched all ${b.cases}.` : ""}</p>
-<p>${f.better.length ? `${Count(f.better.length)} improved row accuracy after adjustment.` : `After adjustment, no configuration showed a statistically significant gain in average row accuracy.`} ${paired ? `<a href="#paired">See the paired tests</a>.` : ""}</p></div>`;
+      return `<p><strong>Which statements needed corrections?</strong> ${esc(b.name)} matched ${Math.round(b.exact.point*b.cases)} of ${b.cases} statements in full. ${record ? `It returned ${record.wrongReads} with errors and failed to read ${record.failedReads}.` : ""} ${perfect.length ? `${Count(perfect.length)} configurations matched all ${b.cases}.` : ""} ${f.better.length ? `${Count(f.better.length)} improved row accuracy after adjustment.` : `After adjustment, no configuration showed a statistically significant gain in average row accuracy.`} ${paired ? `<a href="#paired">See the paired tests</a>.` : ""}</p>`;
     }
     if (t.id === "bank-classify") {
-      return `<div><h3>Which model matched the ledger?</h3><p>${esc(armLabel(a))} had the highest agreement at ${pct(a.metric.point)}. Production matched ${pct(b.metric.point)} of lines. The reference comes from the firm's own coding rules.</p><p><a href="#abstention">Compare unassigned lines and wrong codes</a>.</p><small>${gap}</small></div>`;
+      return `<p><strong>Which model matched the ledger?</strong> ${esc(armLabel(a))} had the highest agreement at ${pct(a.metric.point)}${gap ? ` (${gap})` : ""}. Production matched ${pct(b.metric.point)} of lines. The reference comes from the firm's own coding rules. <a href="#abstention">Compare unassigned lines and wrong codes</a>.</p>`;
     }
-    return `<div><h3>How often did bill fields match?</h3><p>${esc(armLabel(a))} scored ${pct(a.metric.point)} against the field labels. Production scored ${pct(b.metric.point)}. The labels use model agreement and automated review, so shared errors can go undetected.</p><p><a href="#rules">Check the scoring rules</a>.</p><small>${gap}</small></div>`;
-  }).join("")}</div>`;
+    return `<p><strong>How often did bill fields match?</strong> ${esc(armLabel(a))} scored ${pct(a.metric.point)} against the field labels${gap ? ` (${gap})` : ""}. Production scored ${pct(b.metric.point)}. The labels use model agreement and automated review, so shared errors can go undetected. <a href="#rules">Check the scoring rules</a>.</p>`;
+  }).join("");
 }
 
 function findings(tasks, observations) {
@@ -151,7 +149,7 @@ export function article(m) {
 
   const sections = [];
 
-  const lead = `<section id="abstract" class="abstract"><h2>What changed with the model?</h2>${abstract(m, tasks)}</section>${headline(m, tasks)}`;
+  const lead = `<section id="abstract" class="abstract"><h2 class="sr-only">Summary</h2>${abstract(m, tasks)}</section>${headline(m, tasks)}`;
   sections.push(`<section id="findings"><h2>What the scores leave out</h2>${findings(tasks,m.observations)}</section>`);
 
   sections.push(`<section id="intro"><h2><span class="sn">1</span>What does a model change in practice?</h2>
@@ -502,11 +500,22 @@ function heldEvidence(t) {
 }
 
 function headline(m, tasks) {
-  const { study } = m;
+  const { armsDoc, study } = m;
+  const models = Object.values(armsDoc.models);
+  const byStatus = (st) => tasks.filter((t) => t.status === st).length;
+  const states = [[byStatus("scored"), "scored"], [byStatus("pending"), "awaiting labels"], [byStatus("held"), "on hold"]].filter(([k]) => k).map(([k, label]) => `${count(k)} ${label}`);
+  const runs = tasks.reduce((sum, t) => sum + t.arms.reduce((x, a) => x + a.cases, 0), 0);
+  const stats = [
+    [armsDoc.arms.length, "arms", `${count(armsDoc.arms.length - 1)} alternatives and production`],
+    [new Set(models.map((md) => md.name)).size, "models", `served by ${count(new Set(models.map((md) => md.provider)).size)} providers`],
+    [tasks.length, "production pipelines", list(states)],
+    [n(runs), "case runs", "in the main evaluation"],
+    ...(m.analysis?.["bill-labelling"] ? [(({ fieldsExtracted: all, unlabelled, ambiguous }) => [n(all - unlabelled - ambiguous), "bill fields labelled", `of ${n(all)}, by every arm agreeing or two blind judges`])(m.analysis["bill-labelling"])] : []),
+  ];
   return `<section id="headline"><h2>Model comparison</h2>
-<p>Each row represents a model, provider and reasoning setting. We call this combination an arm. Differences are in percentage points (pp). Select a task to compare the scores.</p>
+<dl class="stats">${stats.map(([v, k, sub]) => `<div><dt>${esc(k)}</dt><dd class="v">${v}</dd><dd>${esc(sub)}</dd></div>`).join("")}</dl>
 <figure id="scorecard" class="fig wide scorecard">
-<figcaption class="fig-head"><a class="fig-n" href="#scorecard">Table 1</a> Scores and cost per case</figcaption>
+<figcaption class="fig-head"><a class="fig-n" href="#scorecard">Table 1</a> Scores and cost per case. Each arm combines a model, provider and reasoning setting. Differences are in percentage points (pp).</figcaption>
 ${scorecard(tasks,glyph)}
 <p class="fig-caption">The bars show ${pct(study.method.confidence,0)} confidence intervals. The dashed line marks the production score or a difference of zero. A bold difference passed both the interval check and the Holm-adjusted test. Costs are in US dollars. The multiplier compares each cost with production. <a href="#method">How we calculated these figures</a>.</p>
 </figure></section>`;

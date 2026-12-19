@@ -424,6 +424,23 @@ export function failures(task, prelim) {
   return svg(W, H, `${task.meta.title}: cases that failed`, `Share of ${task.meta.caseNounPlural} for which each arm returned nothing usable.`, body, prelim, "left");
 }
 
+/** A thumbnail of the paired differences for a study card: one interval per challenger around the zero line. */
+export function sparkForest(task) {
+  const rows = task.arms.filter((a) => !a.isBaseline && a.delta && ok(a.delta.point));
+  if (!rows.length) return "";
+  const W = 220, RH = 11, T = 4, H = T + rows.length * RH + 4;
+  const vals = rows.flatMap((a) => [a.delta.lo, a.delta.hi, a.delta.point, 0]).filter(ok);
+  const x = linear(Math.min(...vals), Math.max(...vals), 6, W - 6);
+  const body = rows
+    .map((a, i) => {
+      const cy = T + i * RH + RH / 2;
+      const wl = ok(a.delta.lo) && ok(a.delta.hi) ? `<line class="whisker-line fam-${a.family}" x1="${r(x(a.delta.lo))}" x2="${r(x(a.delta.hi))}" y1="${cy}" y2="${cy}"/>` : "";
+      return `${wl}<g class="pt fam-${a.family} eff-${a.effort}"><g class="mk">${shape(a.family, x(a.delta.point), cy, 2.6)}</g></g>`;
+    })
+    .join("");
+  return `<svg class="chart spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><line class="zero" x1="${r(x(0))}" x2="${r(x(0))}" y1="0" y2="${H}"/>${body}</svg>`;
+}
+
 /** The legend, in HTML so it wraps and reads as text. */
 export function legend(arms, { efforts = true } = {}) {
   const fams = [];

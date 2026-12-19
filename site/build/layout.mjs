@@ -1,5 +1,5 @@
-import { esc, pct } from "./format.mjs";
-import { dateLabel, statementFigure, taskIndex } from "./overview.mjs";
+import { esc, pct, pp, armShort } from "./format.mjs";
+import { sparkForest } from "./charts.mjs";
 import { csvColumns } from "./exports.mjs";
 import { wordmark } from "./brand.mjs";
 
@@ -43,10 +43,10 @@ ${head}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
 <div class="site-head-in">
-  <a class="brand" href="/" aria-label="Cynco Evals home">${wordmark("wordmark")}<span class="brand-tag">Evals</span></a>
-  <nav class="site-nav" aria-label="Site">${nav("/", "Overview")}${nav("/studies/001-pipeline-models/", "Study")}${nav("/open/", "Open data")}</nav>
+  <a class="brand" href="/" aria-label="Cynco Evals home">${wordmark("wordmark")}<span class="badge badge-beta brand-tag">Evals</span></a>
+  <nav class="site-nav" aria-label="Site">${nav("/", "Studies")}<a href="https://cynco.io">cynco.io ${ICON.out}</a></nav>
   <div class="head-actions">
-    <a class="repo-link" href="https://github.com/cynco-labs/cynco-research">GitHub ${ICON.out}</a>
+    <a class="btn btn-glass btn-sm" href="/open/"${path === "/open/" ? ' aria-current="page"' : ""}>Open data</a>
     <button class="btn btn-glass icon-btn theme-toggle" type="button" aria-label="Switch colour theme">${ICON.sun}${ICON.moon}</button>
   </div>
 </div>
@@ -60,7 +60,7 @@ ${body}
     <p class="brand-line">${wordmark()}<span>Evals</span></p>
     <p>Research by Cynco on how AI models handle accounting records. We publish aggregate results and keep client documents private.</p>
   </div>
-  <nav aria-label="Footer"><a href="/">Overview</a><a href="/open/">Open data</a><a href="https://github.com/cynco-labs/cynco-research">Source code</a><a href="https://cynco.io">Cynco</a></nav>
+  <nav aria-label="Footer"><a href="/">Studies</a><a href="/open/">Open data</a><a href="https://github.com/cynco-labs/cynco-research">Source code</a><a href="https://cynco.io">Cynco</a></nav>
 </div>
 </footer>
 <script src="/assets/app.js" defer></script>
@@ -73,6 +73,14 @@ export function statusBadge(status) {
   return status === "final" ? `<span class="badge badge-dot success">Final</span>` : `<span class="badge badge-dot warning">Preliminary</span>`;
 }
 
+/** The first scored task's paired differences as a thumbnail, with the largest one stated. Empty until a task is scored. */
+export function studyPreview(tasks) {
+  const scored = tasks.find((t) => t.status === "scored");
+  const best = scored?.arms.filter((a) => typeof a.delta?.point === "number").sort((a, b) => b.delta.point - a.delta.point)[0];
+  if (!best) return "";
+  return `<span class="preview"><span class="preview-k">${esc(scored.meta.title)}: paired difference from production, 95% CI</span>${sparkForest(scored)}<span class="preview-v">Largest: ${esc(armShort(best))}, ${esc(pp(best.delta.point))} <span class="dim">[${esc(pp(best.delta.lo).replace(" pp", ""))}, ${esc(pp(best.delta.hi).replace(" pp", ""))}]</span></span></span>`;
+}
+
 export function indexPage(studies) {
   const latest = studies[0];
   const { study } = latest;
@@ -80,25 +88,45 @@ export function indexPage(studies) {
   const base = task?.baseline;
   const text = base ? `Cynco's production model averaged ${pct(base.metric.point)} row accuracy. It matched every row and both balances on ${Math.round(base.exact.point * base.cases)} of ${base.cases} statements.` : study.subtitle;
   const heading = base ? "How well does AI read a bank statement?" : study.title;
+  const rows = studies
+    .map(({ study, tasks, armsDoc }) => {
+      const models = new Set(Object.values(armsDoc.models).map((md) => md.name)).size;
+      return `<li><a href="/studies/${esc(study.slug)}/" class="study-card">
+<span>
+<span class="top"><span class="mono">${esc(study.id)}</span>${statusBadge(study.status)}<span>v${esc(study.version)}</span><time datetime="${esc(study.released)}">${esc(study.released)}</time></span>
+<span class="t">${esc(study.title)}</span>
+<span class="s">${esc(study.subtitle)}</span>
+</span>
+<span class="side">${studyPreview(tasks)}<span class="facts"><span><b>${tasks.length}</b>tasks</span><span><b>${models}</b>models</span><span><b>${armsDoc.arms.length}</b>arms</span></span></span>
+</a></li>`;
+    })
+    .join("");
   return page({
     title: "Cynco Evals | AI in accounting",
     description: text,
     path: "/",
-    body: `<div class="wrap home">
-<section class="cover">
-<div class="cover-copy">
-<div class="edition"><span class="eyebrow">Cynco research</span><time datetime="${study.released}">${dateLabel(study.released)}</time></div>
-<h1>${esc(heading)}</h1>
+    body: `<div class="wrap">
+<section class="index-hero">
+<p class="chip"><span class="k">Cynco</span> Evals</p>
+<h1 class="page-title">${esc(heading)}</h1>
 <p class="lede">${esc(text)}</p>
-<div class="hero-actions"><a class="btn btn-ink" href="/studies/${study.slug}/">Read the study <span aria-hidden="true">→</span></a><a class="text-link" href="/open/">Get the data</a></div>
-</div>
-${statementFigure(latest)}
+<div class="hero-actions"><a class="btn btn-ink" href="/studies/${esc(studies[0]?.study.slug ?? "")}/">Read the latest study</a><a class="btn btn-glass" href="/open/">Open data</a></div>
 </section>
-${studies.map(taskIndex).join("")}
-<section class="method-note"><h2>How we test models</h2><div>
-<p>We choose the documents before testing begins. Each model receives the same accounting instructions. Cynco then applies its usual checks and repair rules.</p>
-<p>We compare results on the cases both models processed. We also measure how often an error passes the checks, how long each task takes and what it costs.</p>
-<a href="/studies/${study.slug}/#method">Read the method →</a></div></section>
+<section class="index-block" aria-labelledby="studies-h">
+<div class="section-head"><h2 id="studies-h">Studies</h2></div>
+<ol class="studies">${rows}</ol>
+</section>
+<section class="index-block" aria-labelledby="commit-h">
+<div class="section-head"><h2 id="commit-h">How we test models</h2></div>
+<ol class="commitments">
+<li><span class="c-k">Production settings</span>Each model receives the same accounting instructions. Cynco applies its usual checks and repair rules.</li>
+<li><span class="c-k">Fixed cases</span>We choose the documents before testing begins.</li>
+<li><span class="c-k">Paired comparisons</span>We compare scores on cases both models processed and account for records that share an account or vendor.</li>
+<li><span class="c-k">Errors and costs</span>We measure how often an error passes the checks, how long each task takes and what it costs.</li>
+<li><span class="c-k">Open results</span>We publish aggregate scores and keep client records private.</li>
+<li><span class="c-k">Release status</span>We mark results as preliminary until the analysis is complete.</li>
+</ol>
+</section>
 </div>`,
   });
 }
@@ -112,23 +140,26 @@ export function openPage(studies, schema) {
       })
       .join("");
   const defTable = (name) => `<h3 id="def-${name}"><code>${name}</code></h3>${schema.$defs[name].description ? `<p>${esc(schema.$defs[name].description)}</p>` : ""}<div class="table-wrap"><table class="data schema"><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Meaning</th></tr></thead><tbody>${fieldRows(schema.$defs[name])}</tbody></table></div>`;
-  const studyFiles = studies.map(({study, resultsSha256}) => {
-    const path = `/studies/${study.slug}/`;
+  const studyFiles = studies.map(({ study, resultsSha256 }) => {
+    const path = `/studies/${esc(study.slug)}/`;
     const files = [["results.csv","Results spreadsheet"],["results.json","Results with intervals"],["analysis.json","Error analysis"],["study.json","Study details"],["arms.json","Model settings"],["croissant.json","CSV metadata"],["CITATION.cff","Citation"]];
-    return `<section class="file-release"><div class="section-line"><a href="${path}">${study.id} / ${esc(study.title)}</a><span>v${study.version} · ${dateLabel(study.released)}</span></div>
-<div class="file-list">${files.filter(([name])=>name!=="analysis.json"||study.analysis).map(([name,title])=>`<a href="${path}${name}" download><span>${title}</span><code>${name}</code><span aria-hidden="true">↓</span></a>`).join("")}</div>
-<p class="digest">SHA-256 for results.json <code>${resultsSha256}</code></p></section>`;
+    const links = files
+      .filter(([name]) => name !== "analysis.json" || study.analysis)
+      .map(([name, title]) => `<a href="${path}${name}" title="${title}" download>${name}</a>`)
+      .join(" · ");
+    return `<tr><th scope="row"><a href="${path}"><code>${esc(study.id)}</code></a></th><td>${statusBadge(study.status)} <span class="dim">v${esc(study.version)}</span></td><td>${links}</td><td><code class="hash">${resultsSha256.slice(0, 16)}…</code></td></tr>`;
   }).join("");
   return page({
     title:"Open data | Cynco Evals",
     description:"Download the results, model settings and error analysis for each Cynco study.",
     path:"/open/",
     body: `<div class="wrap"><article class="doc">
-<p class="eyebrow">Cynco research</p>
+<p class="chip"><span class="k">Evals</span> Open data</p>
 <h1 class="page-title">Open data</h1>
 <p class="lede">Start with the CSV to compare models in a spreadsheet. The JSON files include confidence intervals, scoring rules and error counts. We publish no client records.</p>
-${studyFiles}
-<nav class="doc-links" aria-label="File reference"><a href="/studies.json">Study index</a><a href="/schema/results.v1.schema.json">Results schema</a><a href="/schema/analysis.v1.schema.json">Analysis schema</a><a href="#csv">CSV columns</a><a href="#versions">Release policy</a></nav>
+<h2>Files</h2>
+<div class="table-wrap"><table class="data files"><thead><tr><th scope="col">Study</th><th scope="col">Release</th><th scope="col">Files</th><th scope="col">Results SHA-256</th></tr></thead><tbody>${studyFiles}</tbody></table></div>
+<p><a href="/studies.json">Study index</a> · <a href="/schema/results.v1.schema.json">Results schema</a> · <a href="/schema/analysis.v1.schema.json">Analysis schema</a> · <a href="#csv">CSV columns</a> · <a href="#versions">Release policy</a></p>
 ${studies.some((m) => m.caveats.length) ? `<h2>Before you compare scores</h2>${callout("warning", `<ul class="tight" style="margin:0">${studies.flatMap((m) => m.caveats.map((c) => `<li><a href="/studies/${esc(m.study.slug)}/">${esc(m.study.id)}</a> ${esc(c)}</li>`)).join("")}</ul>`, "Caveats")}<p class="dim small">The same caveats are listed under <code>caveats</code> in each study's <code>study.json</code>.</p>` : ""}
 <h2>Reading the results JSON</h2>
 <p>${esc(schema.description)}</p>

@@ -2,7 +2,6 @@
 
 import csv
 import hashlib
-import html
 import json
 import re
 import subprocess
@@ -39,23 +38,17 @@ if spec.get("analysis"):
     analysis = (site / spec["analysis"]).read_bytes()
     assert (study / "analysis.json").read_bytes() == analysis
     scans = json.loads(analysis)["bank-scan"]
-    overview = (dist / "index.html").read_text()
-
-    choices = [
-        json.loads(html.unescape(v))
-        for v in re.findall(r'<option value="([^"]+)"', overview)
-    ]
-    assert len(choices) == len(scans)
-    assert {c["id"] for c in choices} == set(scans)
-    for choice in choices:
-        source = scans[choice["id"]]
-        assert choice["total"] == source["statements"]
-        assert choice["wrongReads"] == source["wrongReads"]
-        assert choice["failedReads"] == source["failedReads"]
-        assert (
-            choice["exact"]
-            == choice["total"] - choice["wrongReads"] - choice["failedReads"]
-        )
+    summaries = json.loads(raw)["bank-scan"]["summary"]
+    assert set(scans) == {arm["arm"] for arm in summaries}
+    for arm in summaries:
+        source = scans[arm["arm"]]
+        assert source["statements"] == arm["cases"]
+        assert source["failedReads"] == round(arm["failed"] * arm["cases"])
+        exact = source["statements"] - source["wrongReads"] - source["failedReads"]
+        assert exact == round(arm["correct"]["point"] * arm["cases"])
+    assert 'href="/studies/{}/analysis.json"'.format(spec["slug"]) in (
+        dist / "open/index.html"
+    ).read_text()
 for page in dist.rglob("*.html"):
     content = page.read_text()
     anchors = re.findall(r'\bid="([^"]+)"', content)
